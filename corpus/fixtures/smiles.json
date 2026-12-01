@@ -447,7 +447,7 @@
       "stereo"
     ],
     "since": "0.5.0",
-    "inchi": "InChI=1S/C3H7NO2/c1-2(4)3(5)6/h2H,4H2,1H3,(H,5,6)/t2-/m1/s1",
+    "inchi": "InChI=1S/C3H7NO2/c1-2(4)3(5)6/h2H,4H2,1H3,(H,5,6)/t2-/m0/s1",
     "text": "N-C@TH2(-C)-C(=O)-O"
   },
   {
@@ -459,7 +459,7 @@
       "stereo"
     ],
     "since": "0.5.0",
-    "inchi": "InChI=1S/C3H7NO2/c1-2(4)3(5)6/h2H,4H2,1H3,(H,5,6)/t2-/m0/s1",
+    "inchi": "InChI=1S/C3H7NO2/c1-2(4)3(5)6/h2H,4H2,1H3,(H,5,6)/t2-/m1/s1",
     "text": "N-C@TH1(-C)-C(=O)-O"
   },
   {
