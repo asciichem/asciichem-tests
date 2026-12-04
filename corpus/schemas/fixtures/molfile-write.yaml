@@ -4,7 +4,7 @@
 $id: https://github.com/asciichem/asciichem-tests/v1/fixtures/molfile-write
 title: AsciiChem molfile-write fixture
 type: object
-required: [id, input, parses, smiles, writtenMolfile]
+required: [id, input, parses, smiles, inchi, writtenMolfile]
 additionalProperties: false
 properties:
   id:
@@ -23,6 +23,19 @@ properties:
   smiles:
     type: string
     description: the referenced structure's source SMILES.
+  inchi:
+    type: string
+    description: >-
+      the recorded truth for the row (asciichem-tests#54: the write
+      goldens were pinned self-referentially, so a runtime could flip a
+      stereocentre's hand and stay green). Three recording legs must
+      agree — the engine's reading of the source `smiles`, the engine's
+      reading of the `writtenMolfile` golden, and the official inchi-1
+      binary on the same golden
+      (scripts/record-molfile-write-identity.rb). Every identity-capable
+      runtime derives the identity of its OWN written molfile and
+      asserts exactly this string; the byte pin alone is no longer the
+      acceptance.
   writtenMolfile:
     type: string
     description: >-
@@ -32,4 +45,5 @@ properties:
       battery). The enantiomer pairs are the identity-facing acceptance —
       a runtime whose written hand reads as the mirror enantiomer fails
       its own identity battery. Ruby's identity seam is the unlaid
-      contract and reports these rows as a visible skip.
+      contract and reports these rows as a visible skip on the bytes;
+      its truth gate rides the `inchi` column.

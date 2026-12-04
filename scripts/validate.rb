@@ -71,6 +71,31 @@ FIXTURES.each do |path|
   end
 end
 
+# The write family's truth column against the smiles family's recorded
+# identity: one truth per molecule across the corpus. Wherever the two
+# families share a SMILES spelling the columns must be equal — a write
+# golden describing another molecule (an enantiomer) dies here, with no
+# engine and no oracle in the loop.
+smiles_truth = {}
+smiles_path = File.join(ROOT, "corpus", "fixtures", "smiles.json")
+if File.file?(smiles_path)
+  JSON.parse(File.read(smiles_path)).each do |row|
+    smiles_truth[row["smiles"]] = row["inchi"] if row["smiles"] && row["inchi"]
+  end
+end
+write_path = File.join(ROOT, "corpus", "fixtures", "molfile-write.json")
+if File.file?(write_path)
+  JSON.parse(File.read(write_path)).each do |row|
+    expected = smiles_truth[row["smiles"]]
+    next unless expected && row["inchi"]
+
+    unless row["inchi"] == expected
+      failures << "molfile-write: #{row['id']} truth #{row['inchi'].inspect} != " \
+                  "smiles family #{expected.inspect}"
+    end
+  end
+end
+
 # Suite manifest must itself be schema-valid YAML.
 manifest_schema_path = File.join(SCHEMA_DIR, "suite-manifest.yaml")
 if File.file?(manifest_schema_path)
