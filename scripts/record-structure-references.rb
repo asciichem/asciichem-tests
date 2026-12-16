@@ -61,15 +61,18 @@ SEEDS.each do |name, input, smiles, klass|
   molecule = formula.nodes.first
 
   # The text column records ONLY where the canonical text round-trips
-  # to the same structure — the same "expressible in text" discipline
-  # the smiles family applies. The gem's ascii canonicaliser currently
-  # breaks on SMILES-ingested carbonyl branches (ring digits assigned
-  # to carbonyl oxygens; the aspirin/caffeine texts re-parse to
-  # different structures), so those cases carry no text.
+  # to the same structure — compared by IDENTITY (the reparsed text's
+  # derived InChI vs the recorded one), not by smiles string: the
+  # reparse's atom order legitimately differs from the original's
+  # (branch groups read before continuations), and to_smiles is
+  # order-sensitive. The identity is the structure, the string is
+  # spelling.
   text = nil
   begin
     candidate = formula.to_text
-    text = candidate if AsciiChem.parse(candidate).to_smiles == smiles
+    reparsed = AsciiChem.parse(candidate)
+    reparsed_inchi = Chemomer.from_molfile(AsciiChem::Molfile.write(reparsed.nodes.first)).first
+    text = candidate if reparsed_inchi == Chemomer.from_smiles(smiles)
   rescue AsciiChem::ParseError
     nil
   end

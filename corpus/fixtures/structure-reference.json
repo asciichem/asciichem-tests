@@ -43,6 +43,7 @@
       "drug"
     ],
     "since": "0.13.0",
+    "text": "C-C(=O)-O-C1=C-C=C-C=C1-C(=O)-O",
     "inchi": "InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)"
   },
   {
@@ -64,7 +65,9 @@
     "tags": [
       "stereo"
     ],
-    "since": "0.13.0"
+    "since": "0.13.0",
+    "text": "N-C@TH2(-C)-C(=O)-O",
+    "inchi": "InChI=1S/C3H7NO2/c1-2(4)3(5)6/h2H,4H2,1H3,(H,5,6)/t2-/m0/s1"
   },
   {
     "id": "structure-reference/molfile-source",
