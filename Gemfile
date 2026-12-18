@@ -2,4 +2,4 @@
 
 source "https://rubygems.org"
 
-gem "json_schemer", "~> 2.4"
+gem "json_schemer", "~> 2.5.0"
