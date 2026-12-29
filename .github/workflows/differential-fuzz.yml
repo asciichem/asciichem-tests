@@ -1,0 +1,112 @@
+name: Differential Fuzz
+
+# Cross-runtime differential fuzz (asciichem-tests#60): seeded
+# mutations of the shared fuzz-corpus inputs run through all four
+# released implementations (Ruby gem, npm package, PyPI package, Rust
+# crate) and compared on accept/reject and canonical text output. Any
+# disagreement fails the run with the seed and the mutant printed.
+on:
+  workflow_dispatch:
+    inputs:
+      mutants:
+        description: "Number of mutants to generate"
+        required: false
+        default: "200"
+      seed:
+        description: "Mutation seed (blank = fresh random seed, printed in the log)"
+        required: false
+        default: ""
+  schedule:
+    # Weekly, Mondays 06:00 UTC.
+    - cron: "0 6 * * 1"
+
+env:
+  # Pinned engine tag for the Rust crate's libleptris link (the same
+  # pin asciichem-rs's CI builds).
+  LEPTRIS_REF: v1.9.418
+
+jobs:
+  differential-fuzz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+      - name: Install the released gem
+        run: gem install asciichem --no-document
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install the released npm package
+        run: npm install --prefix "$RUNNER_TEMP/npm" asciichem --no-audit --no-fund
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the released PyPI package
+        run: pip install asciichem
+
+      # Bootstrap libleptris for the Rust crate: the published crate
+      # links the shared leptris engine. Same steps as asciichem-rs's
+      # published-smoke job.
+      - name: Install utf8proc (libleptris dependency)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libutf8proc-dev
+      - name: Checkout the leptris engine (pinned)
+        uses: actions/checkout@v7
+        with:
+          repository: leptris/leptris
+          ref: ${{ env.LEPTRIS_REF }}
+          path: .leptris-engine
+      - name: Build libleptris (shared)
+        run: |
+          cmake -B .leptris-engine/build-shared -S .leptris-engine \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DLEPTRIS_BUILD_SHARED=ON -DLEPTRIS_BUILD_STATIC=OFF \
+            -DBUILD_TESTING=OFF -DLEPTRIS_BUILD_CLI=OFF \
+            -DLEPTRIS_BUILD_BENCHMARKS=OFF \
+            -DLEPTRIS_ENABLE_UTF8PROC=ON
+          cmake --build .leptris-engine/build-shared --config Release -j
+          LIB=$(find .leptris-engine/build-shared -type f -o -type l 2>/dev/null \
+            | grep -iE '(lib)?leptris\.(dylib|so)$' | head -1)
+          if [ -z "$LIB" ]; then
+            echo "ERROR: libleptris shared library not found"
+            exit 1
+          fi
+          LIBDIR=$(cd "$(dirname "$LIB")" && pwd)
+          echo "LEPTRIS_LIB_PATH=$LIBDIR" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$LIBDIR${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
+          echo "Built: $LIB"
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install the published crate
+        run: cargo install asciichem --root "$RUNNER_TEMP/install"
+
+      - name: Run the differential fuzz
+        env:
+          FUZZ_MUTANTS: ${{ inputs.mutants || '200' }}
+          FUZZ_SEED: ${{ inputs.seed }}
+          FUZZ_REPORT: ${{ runner.temp }}/differential-fuzz-report.json
+          ASCIICHEM_TS_MODULE: ${{ runner.temp }}/npm/node_modules/asciichem/dist/index.js
+          ASCIICHEM_RS_BIN: ${{ runner.temp }}/install/bin/asciichem
+        run: ruby scripts/differential_fuzz.rb
+
+      - name: Publish the fuzz summary
+        if: always()
+        env:
+          FUZZ_REPORT: ${{ runner.temp }}/differential-fuzz-report.json
+        run: |
+          if [ -f "$FUZZ_REPORT" ]; then
+            {
+              echo "## Differential fuzz"
+              echo '```json'
+              cat "$FUZZ_REPORT"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
