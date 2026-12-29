@@ -129,6 +129,31 @@ implementation name/version, the corpus version it ran, and
 per-level pass/total. CI publishes it; the spec site renders the
 implementation-status table from these reports.
 
+== Cross-runtime differential fuzz
+
+`scripts/differential_fuzz.rb` reads the `fuzz-corpus.json` inputs,
+applies seeded mutations (insert/delete/replace/truncate over
+printable ASCII 32..126 plus a few non-ASCII characters — the same
+operator as asciichem-ruby's `scripts/fuzz_mutate.rb`), and runs every
+mutant through all four released implementations: the Ruby gem, the
+npm package, the PyPI package, and the Rust crate binary. The four
+must agree on accept vs reject (a clean parse error) and on the
+canonical Text output when accepted. Any disagreement — accept vs
+reject, differing text, a crash, or a hang — prints the seed, the
+mutant, and every runtime's result, and fails the run.
+
+[source,sh]
+----
+FUZZ_MUTANTS=200 FUZZ_SEED=12345 ruby scripts/differential_fuzz.rb
+ruby scripts/differential_fuzz.rb --list-mutants   # determinism check
+----
+
+The `Differential Fuzz` workflow runs it weekly and on dispatch; the
+`seed` input pins a run, and the log and JSON report print the seed
+either way. For local runs, `ASCIICHEM_RUBY`, `ASCIICHEM_NODE`,
+`ASCIICHEM_PYTHON`, `ASCIICHEM_RS_BIN`, and `ASCIICHEM_TS_MODULE`
+point the harness at the four runtimes.
+
 == Release discipline
 
 Versions are tagged (`v0.6.0`, `v0.7.0`, `v0.8.0`, ...) at
