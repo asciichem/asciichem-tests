@@ -58,6 +58,7 @@
   { "id": "spectrum/empty-param-key", "input": "spectrum[nmr](=1)", "parses": true, "roundTrip": false, "text": "spectrum[nmr]", "tags": ["spectrum", "params", "canonicalization"], "since": "0.35.0" },
   { "id": "spectrum/type-whitespace", "input": "spectrum[ nmr ](type=1H)", "parses": true, "roundTrip": false, "text": "spectrum[nmr](type=1H)", "tags": ["spectrum", "canonicalization"], "since": "0.35.0" },
   { "id": "spectrum/blank-peak-parts", "input": "spectrum[nmr]{:}", "parses": true, "roundTrip": false, "text": "spectrum[nmr]{\n  : \n}", "tags": ["spectrum", "canonicalization"], "since": "0.35.0" },
+  { "id": "spectrum/quote-eats-separator", "input": "spectrum[ir]{3300\": 100 \"O-H}", "parses": true, "roundTrip": false, "text": "spectrum[ir]{\n  3300O-H:  \": 100 \"\n}", "tags": ["spectrum", "canonicalization"], "since": "0.35.0" },
   { "id": "calculation/empty-basis", "input": "calc(b3lyp/)", "parses": true, "roundTrip": false, "tags": ["calculation", "params"], "since": "0.35.0", "text": "calc(b3lyp/)" },
   { "id": "calculation/empty-method-and-basis", "input": "calc(/)", "parses": true, "roundTrip": false, "tags": ["calculation", "params"], "since": "0.35.0", "text": "calc(/)" },
   { "id": "calculation/basis-keeps-second-slash", "input": "calc(a/b/c)", "parses": true, "roundTrip": false, "tags": ["calculation", "params"], "since": "0.35.0", "text": "calc(a/b/c)" },
