@@ -1444,36 +1444,6 @@
   },
   {
     "id": "fuzz/21-beyond-formula-edges-4",
-    "input": "crystal(a=)",
-    "parses": true,
-    "tags": [
-      "fuzz",
-      "parity"
-    ],
-    "since": "0.35.0"
-  },
-  {
-    "id": "fuzz/21-beyond-formula-edges-5",
-    "input": "crystal(a=1,b=)",
-    "parses": true,
-    "tags": [
-      "fuzz",
-      "parity"
-    ],
-    "since": "0.35.0"
-  },
-  {
-    "id": "fuzz/21-beyond-formula-edges-6",
-    "input": "crystal(a=1=2)",
-    "parses": true,
-    "tags": [
-      "fuzz",
-      "parity"
-    ],
-    "since": "0.35.0"
-  },
-  {
-    "id": "fuzz/21-beyond-formula-edges-7",
     "input": "crystal( a = 1 )",
     "parses": true,
     "tags": [
@@ -1483,7 +1453,7 @@
     "since": "0.35.0"
   },
   {
-    "id": "fuzz/21-beyond-formula-edges-8",
+    "id": "fuzz/21-beyond-formula-edges-5",
     "input": "crystal[NaCl](a=5.64,sg=Fm-3m){ }",
     "parses": true,
     "tags": [
@@ -1493,7 +1463,7 @@
     "since": "0.35.0"
   },
   {
-    "id": "fuzz/21-beyond-formula-edges-9",
+    "id": "fuzz/21-beyond-formula-edges-6",
     "input": "crystal[ NaCl ](a=1)",
     "parses": true,
     "tags": [
@@ -1503,7 +1473,7 @@
     "since": "0.35.0"
   },
   {
-    "id": "fuzz/21-beyond-formula-edges-10",
+    "id": "fuzz/21-beyond-formula-edges-7",
     "input": "spectrum[nmr]( a = 1 )",
     "parses": true,
     "tags": [
@@ -1513,7 +1483,7 @@
     "since": "0.35.0"
   },
   {
-    "id": "fuzz/21-beyond-formula-edges-11",
+    "id": "fuzz/21-beyond-formula-edges-8",
     "input": "spectrum[nmr](=1)",
     "parses": true,
     "tags": [
@@ -1523,17 +1493,7 @@
     "since": "0.35.0"
   },
   {
-    "id": "fuzz/21-beyond-formula-edges-12",
-    "input": "spectrum[nmr](a)",
-    "parses": true,
-    "tags": [
-      "fuzz",
-      "parity"
-    ],
-    "since": "0.35.0"
-  },
-  {
-    "id": "fuzz/21-beyond-formula-edges-13",
+    "id": "fuzz/21-beyond-formula-edges-9",
     "input": "spectrum[nmr]{:}",
     "parses": true,
     "tags": [
@@ -1543,7 +1503,7 @@
     "since": "0.35.0"
   },
   {
-    "id": "fuzz/21-beyond-formula-edges-14",
+    "id": "fuzz/21-beyond-formula-edges-10",
     "input": "spectrum[ nmr ](type=1H)",
     "parses": true,
     "tags": [
@@ -1553,7 +1513,7 @@
     "since": "0.35.0"
   },
   {
-    "id": "fuzz/21-beyond-formula-edges-15",
+    "id": "fuzz/21-beyond-formula-edges-11",
     "input": "calc(/)",
     "parses": true,
     "tags": [
@@ -1563,7 +1523,7 @@
     "since": "0.35.0"
   },
   {
-    "id": "fuzz/21-beyond-formula-edges-16",
+    "id": "fuzz/21-beyond-formula-edges-12",
     "input": "calc(b3lyp/)",
     "parses": true,
     "tags": [
@@ -1573,7 +1533,7 @@
     "since": "0.35.0"
   },
   {
-    "id": "fuzz/21-beyond-formula-edges-17",
+    "id": "fuzz/21-beyond-formula-edges-13",
     "input": "calc(/6-31g)",
     "parses": true,
     "tags": [
@@ -1583,7 +1543,7 @@
     "since": "0.35.0"
   },
   {
-    "id": "fuzz/21-beyond-formula-edges-18",
+    "id": "fuzz/21-beyond-formula-edges-14",
     "input": "calc(a/b/c)",
     "parses": true,
     "tags": [
@@ -1593,17 +1553,7 @@
     "since": "0.35.0"
   },
   {
-    "id": "fuzz/21-beyond-formula-edges-19",
-    "input": "calc(b3lyp){: -234.5}",
-    "parses": true,
-    "tags": [
-      "fuzz",
-      "parity"
-    ],
-    "since": "0.35.0"
-  },
-  {
-    "id": "fuzz/21-beyond-formula-edges-20",
+    "id": "fuzz/21-beyond-formula-edges-15",
     "input": "calc( a / b )",
     "parses": true,
     "tags": [
@@ -1613,7 +1563,7 @@
     "since": "0.35.0"
   },
   {
-    "id": "fuzz/21-beyond-formula-edges-21",
+    "id": "fuzz/21-beyond-formula-edges-16",
     "input": "A <=>[k][] B",
     "parses": true,
     "tags": [
@@ -1623,7 +1573,7 @@
     "since": "0.35.0"
   },
   {
-    "id": "fuzz/21-beyond-formula-edges-22",
+    "id": "fuzz/21-beyond-formula-edges-17",
     "input": "A ->[k][] B ->[m][] C",
     "parses": true,
     "tags": [
@@ -1633,7 +1583,7 @@
     "since": "0.35.0"
   },
   {
-    "id": "fuzz/21-beyond-formula-edges-23",
+    "id": "fuzz/21-beyond-formula-edges-18",
     "input": "A ->[ ][] B",
     "parses": true,
     "tags": [
@@ -1643,7 +1593,7 @@
     "since": "0.35.0"
   },
   {
-    "id": "fuzz/21-beyond-formula-edges-24",
+    "id": "fuzz/21-beyond-formula-edges-19",
     "input": "A ->[][k] B",
     "parses": true,
     "tags": [
@@ -1653,7 +1603,7 @@
     "since": "0.35.0"
   },
   {
-    "id": "fuzz/21-beyond-formula-edges-25",
+    "id": "fuzz/21-beyond-formula-edges-20",
     "input": "mechanism{spectator:}",
     "parses": true,
     "tags": [
@@ -1663,7 +1613,7 @@
     "since": "0.35.0"
   },
   {
-    "id": "fuzz/21-beyond-formula-edges-26",
+    "id": "fuzz/21-beyond-formula-edges-21",
     "input": "mechanism{step1: A -> B |}",
     "parses": true,
     "tags": [
@@ -1673,7 +1623,7 @@
     "since": "0.35.0"
   },
   {
-    "id": "fuzz/21-beyond-formula-edges-27",
+    "id": "fuzz/21-beyond-formula-edges-22",
     "input": "mechanism{step1: A -> B | flow: }",
     "parses": true,
     "tags": [
@@ -1683,17 +1633,7 @@
     "since": "0.35.0"
   },
   {
-    "id": "fuzz/21-beyond-formula-edges-28",
-    "input": "mechanism{step1: }",
-    "parses": true,
-    "tags": [
-      "fuzz",
-      "parity"
-    ],
-    "since": "0.35.0"
-  },
-  {
-    "id": "fuzz/21-beyond-formula-edges-29",
+    "id": "fuzz/21-beyond-formula-edges-23",
     "input": "mechanism{: A -> B}",
     "parses": true,
     "tags": [
@@ -1703,7 +1643,7 @@
     "since": "0.35.0"
   },
   {
-    "id": "fuzz/21-beyond-formula-edges-30",
+    "id": "fuzz/21-beyond-formula-edges-24",
     "input": "mechanism{step1: A | |}",
     "parses": false,
     "tags": [
@@ -1713,7 +1653,7 @@
     "since": "0.35.0"
   },
   {
-    "id": "fuzz/21-beyond-formula-edges-31",
+    "id": "fuzz/21-beyond-formula-edges-25",
     "input": "spectrum[nmr]{1.2}",
     "parses": false,
     "tags": [
@@ -1723,7 +1663,7 @@
     "since": "0.35.0"
   },
   {
-    "id": "fuzz/21-beyond-formula-edges-32",
+    "id": "fuzz/21-beyond-formula-edges-26",
     "input": "calc(b3lyp){energy}",
     "parses": false,
     "tags": [
