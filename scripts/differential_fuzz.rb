@@ -20,6 +20,16 @@
 # the mutant, and every runtime's result are printed, and the run exits
 # non-zero.
 #
+# One documented deviation is counted and printed separately instead of
+# failing the run (asciichem-tests#66): parse-time AsciiMath validation
+# of embedded math is Ruby-only. The Ruby reference parses backtick runs
+# through Plurimath and rejects invalid AsciiMath with a clean
+# ParseError; TypeScript, Python and Rust keep the backtick source
+# opaque at parse time (their Plurimath engine is an opt-in render
+# extra). A mutant that leaves a backtick run whose AsciiMath is invalid
+# therefore shows ruby=reject and ts/py/rs accepting the mutant verbatim
+# — only that exact shape is a documented deviation.
+#
 #   FUZZ_MUTANTS=200 FUZZ_SEED=12345 ruby scripts/differential_fuzz.rb
 #
 # FUZZ_SEED pins the run; when unset a fresh seed is drawn and printed
@@ -387,6 +397,27 @@ def judge(results)
   "outcomes differ (#{outcomes.join(", ")})"
 end
 
+DOCUMENTED_DEVIATION_REASON =
+  "embedded-math parse validation is Ruby-only (asciichem-tests#66)"
+
+# The one documented cross-runtime deviation (asciichem-tests#66). Ruby
+# is the only runtime that validates embedded AsciiMath at parse time: a
+# backtick run whose math is invalid is a ParseError there, while
+# TypeScript, Python and Rust accept the backtick source opaquely (their
+# Plurimath engine is an opt-in render extra). Only that exact shape is
+# excused: ruby rejects with the embedded-math invalid-AsciiMath error,
+# and the other three accept the mutant verbatim with identical text.
+def documented_embedded_math_deviation?(results, mutant)
+  ruby = results["ruby"]
+  return false unless ruby["status"] == "reject"
+  return false unless ruby["error"].to_s.include?("embedded math is not valid AsciiMath")
+
+  others = RUNTIMES - ["ruby"]
+  return false unless others.all? { |name| results[name]["status"] == "accept" }
+
+  others.all? { |name| results[name]["text"] == mutant }
+end
+
 def truncate(text, limit)
   string = text.to_s
   string.length > limit ? "#{string[0, limit]}..." : string
@@ -404,7 +435,7 @@ def describe_result(result)
 end
 
 def write_report(path, seed, count, corpus_path, corpus_inputs, versions,
-                 consensus, disagreements)
+                 consensus, disagreements, deviations)
   return if path.nil? || path.strip.empty?
 
   report = {
@@ -416,8 +447,19 @@ def write_report(path, seed, count, corpus_path, corpus_inputs, versions,
     "counts" => {
       "accept" => consensus["accept"],
       "reject" => consensus["reject"],
+      "documentedDeviations" => deviations.length,
       "disagreements" => disagreements.length,
     },
+    "documentedDeviations" => deviations.map do |deviation|
+      {
+        "index" => deviation["index"],
+        "baseId" => deviation["base_id"],
+        "baseInput" => deviation["base_input"],
+        "mutant" => deviation["mutant"],
+        "reason" => DOCUMENTED_DEVIATION_REASON,
+        "results" => deviation["results"],
+      }
+    end,
     "disagreements" => disagreements.map do |failure|
       {
         "index" => failure["index"],
@@ -484,15 +526,31 @@ def main(argv)
   end
 
   disagreements = []
+  deviations = []
   consensus = Hash.new(0)
   mutants.each do |mutation|
     index = mutation["index"]
     results = RUNTIMES.to_h { |name| [name, per_runtime[name][index]] }
+    if documented_embedded_math_deviation?(results, mutation["mutant"])
+      deviations << mutation.merge("results" => results)
+      next
+    end
     reason = judge(results)
     if reason
       disagreements << mutation.merge("reason" => reason, "results" => results)
     else
       consensus[results.values.first["status"]] += 1
+    end
+  end
+
+  deviations.each do |deviation|
+    puts ""
+    puts "DOCUMENTED DEVIATION mutant ##{deviation["index"]}: #{DOCUMENTED_DEVIATION_REASON}"
+    puts "  seed:   #{seed}"
+    puts "  base:   #{deviation["base_id"]} input=#{deviation["base_input"].inspect}"
+    puts "  mutant: #{deviation["mutant"].inspect}"
+    RUNTIMES.each do |name|
+      puts format("  %-10s %s", name, describe_result(deviation["results"][name]))
     end
   end
 
@@ -511,17 +569,18 @@ def main(argv)
   if disagreements.empty?
     puts "differential_fuzz: PASS — #{count} mutants, seed #{seed}, " \
          "#{consensus["accept"]} accepted, #{consensus["reject"]} rejected, " \
-         "0 disagreements"
+         "#{deviations.length} documented deviations, 0 disagreements"
   else
     puts "differential_fuzz: FAIL — #{count} mutants, seed #{seed}, " \
          "#{consensus["accept"]} accepted, #{consensus["reject"]} rejected, " \
+         "#{deviations.length} documented deviations, " \
          "#{disagreements.length} disagreements"
     puts "differential_fuzz: reproduce with " \
          "FUZZ_SEED=#{seed} FUZZ_MUTANTS=#{count} ruby scripts/differential_fuzz.rb"
   end
 
   write_report(ENV["FUZZ_REPORT"], seed, count, corpus_path, entries.length,
-               versions, consensus, disagreements)
+               versions, consensus, disagreements, deviations)
 
   disagreements.empty? ? 0 : 1
 end

@@ -142,6 +142,18 @@ canonical Text output when accepted. Any disagreement — accept vs
 reject, differing text, a crash, or a hang — prints the seed, the
 mutant, and every runtime's result, and fails the run.
 
+One documented deviation (asciichem-tests#66) is counted and printed as
+`DOCUMENTED DEVIATION` instead of failing the run: parse-time AsciiMath
+validation of embedded math is Ruby-only. The Ruby reference parses
+backtick runs through Plurimath and rejects invalid AsciiMath with a
+clean `ParseError` (asciichem-ruby#326); TypeScript, Python and Rust
+keep the backtick source opaque at parse time and only use Plurimath
+when their optional math extra renders it. A mutant that makes a
+backtick run's AsciiMath invalid therefore shows ruby=reject and
+ts/py/rs accepting the mutant verbatim; only that exact shape is
+excused. The deviation is reported in the JSON report
+(`documentedDeviations`) and does not change the exit status.
+
 [source,sh]
 ----
 FUZZ_MUTANTS=200 FUZZ_SEED=12345 ruby scripts/differential_fuzz.rb
