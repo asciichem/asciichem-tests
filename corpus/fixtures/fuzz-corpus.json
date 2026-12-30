@@ -1671,5 +1671,15 @@
       "parity"
     ],
     "since": "0.35.0"
+  },
+  {
+    "id": "fuzz/21-beyond-formula-edges-27",
+    "input": "spectrum[ir]{3300\": 100 \"O-H}",
+    "parses": true,
+    "tags": [
+      "fuzz",
+      "parity"
+    ],
+    "since": "0.35.0"
   }
 ]
