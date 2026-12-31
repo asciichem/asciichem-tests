@@ -85,6 +85,9 @@
       ]
     },
     "bibitem": "<bibitem id=\"PubChemCID2244\" type=\"dataset\" schema-version=\"v1.5.6\">\n  <title type=\"main\">2-acetyloxybenzoic acid - PubChem, U.S. National Library of Medicine substance record</title>\n  <uri type=\"src\">https://pubchem.ncbi.nlm.nih.gov/compound/2244</uri>\n  <docidentifier type=\"pubchem\">PubChem CID 2244</docidentifier>\n  <date type=\"accessed\">\n    <on>2026-01-05</on>\n  </date>\n  <contributor>\n    <role type=\"publisher\"/>\n    <organization>\n      <name>PubChem, U.S. National Library of Medicine</name>\n    </organization>\n  </contributor>\n  <note type=\"provenance\">Retrieved from pubchem; PubChem, U.S. National Library of Medicine</note>\n  <keyword>\n    <vocab>pubchem-cid=2244</vocab>\n  </keyword>\n  <keyword>\n    <vocab>inchikey=BSYNRYMUTXBXSQ-UHFFFAOYSA-N</vocab>\n  </keyword>\n  <keyword>\n    <vocab>inchi=InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)</vocab>\n  </keyword>\n  <keyword>\n    <vocab>canonical-smiles=CC(=O)OC1=CC=CC=C1C(=O)O</vocab>\n  </keyword>\n</bibitem>",
+    "bibtex": "@misc{BSYNRYMUTXBXSQ-UHFFFAOYSA-N,\n  title = {2-acetyloxybenzoic acid - PubChem, U.S. National Library of Medicine substance record},\n  year = {2026},\n  howpublished = {\\url{https://pubchem.ncbi.nlm.nih.gov/compound/2244}},\n  note = {PubChem CID 2244; source: pubchem; retrieved: 2026-01-05; Retrieved from pubchem; PubChem, U.S. National Library of Medicine}\n}",
+    "csl": "{\"id\":\"BSYNRYMUTXBXSQ-UHFFFAOYSA-N\",\"type\":\"dataset\",\"title\":\"2-acetyloxybenzoic acid - PubChem, U.S. National Library of Medicine substance record\",\"publisher\":\"PubChem, U.S. National Library of Medicine\",\"URL\":\"https://pubchem.ncbi.nlm.nih.gov/compound/2244\",\"accessed\":{\"date-parts\":[[2026,1,5]]},\"note\":\"PubChem CID 2244; source: pubchem; retrieved: 2026-01-05; Retrieved from pubchem; PubChem, U.S. National Library of Medicine\",\"keyword\":\"pubchem-cid=2244, inchikey=BSYNRYMUTXBXSQ-UHFFFAOYSA-N, inchi=InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12), canonical-smiles=CC(=O)OC1=CC=CC=C1C(=O)O\"}",
+    "ris": "TY  - DATA\nTI  - 2-acetyloxybenzoic acid - PubChem, U.S. National Library of Medicine substance record\nAU  - PubChem, U.S. National Library of Medicine\nPY  - 2026\nUR  - https://pubchem.ncbi.nlm.nih.gov/compound/2244\nN1  - PubChem CID 2244; source: pubchem; retrieved: 2026-01-05; Retrieved from pubchem; PubChem, U.S. National Library of Medicine\nID  - BSYNRYMUTXBXSQ-UHFFFAOYSA-N\nKW  - pubchem-cid=2244\nKW  - inchikey=BSYNRYMUTXBXSQ-UHFFFAOYSA-N\nKW  - inchi=InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)\nKW  - canonical-smiles=CC(=O)OC1=CC=CC=C1C(=O)O\nER  - ",
     "ordering": [
       "title",
       "uri",
@@ -199,6 +202,9 @@
       ]
     },
     "bibitem": "<bibitem id=\"CASRN50782\" type=\"dataset\" schema-version=\"v1.5.6\">\n  <title type=\"main\">Aspirin - CAS Common Chemistry substance record</title>\n  <uri type=\"src\">https://commonchemistry.cas.org/detail?cas_rn=50-78-2</uri>\n  <docidentifier type=\"common_chemistry\">CAS RN 50-78-2</docidentifier>\n  <date type=\"accessed\">\n    <on>2026-01-05</on>\n  </date>\n  <contributor>\n    <role type=\"publisher\"/>\n    <organization>\n      <name>CAS Common Chemistry</name>\n    </organization>\n  </contributor>\n  <note type=\"provenance\">Retrieved from common_chemistry; CAS Common Chemistry (CC BY-NC 4.0)</note>\n  <keyword>\n    <vocab>cas=50-78-2</vocab>\n  </keyword>\n  <keyword>\n    <vocab>inchikey=BSYNRYMUTXBXSQ-UHFFFAOYSA-N</vocab>\n  </keyword>\n  <keyword>\n    <vocab>canonical-smiles=CC(=O)OC1=CC=CC=C1C(=O)O</vocab>\n  </keyword>\n  <keyword>\n    <vocab>inchi=InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)</vocab>\n  </keyword>\n  <keyword>\n    <vocab>iupac-name=2-acetyloxybenzoic acid</vocab>\n  </keyword>\n</bibitem>",
+    "bibtex": "@misc{BSYNRYMUTXBXSQ-UHFFFAOYSA-N,\n  title = {Aspirin - CAS Common Chemistry substance record},\n  year = {2026},\n  howpublished = {\\url{https://commonchemistry.cas.org/detail?cas_rn=50-78-2}},\n  note = {CAS RN 50-78-2; source: common\\_chemistry; retrieved: 2026-01-05; Retrieved from common\\_chemistry; CAS Common Chemistry (CC BY-NC 4.0)}\n}",
+    "csl": "{\"id\":\"BSYNRYMUTXBXSQ-UHFFFAOYSA-N\",\"type\":\"dataset\",\"title\":\"Aspirin - CAS Common Chemistry substance record\",\"publisher\":\"CAS Common Chemistry\",\"URL\":\"https://commonchemistry.cas.org/detail?cas_rn=50-78-2\",\"accessed\":{\"date-parts\":[[2026,1,5]]},\"note\":\"CAS RN 50-78-2; source: common_chemistry; retrieved: 2026-01-05; Retrieved from common_chemistry; CAS Common Chemistry (CC BY-NC 4.0)\",\"keyword\":\"cas=50-78-2, inchikey=BSYNRYMUTXBXSQ-UHFFFAOYSA-N, canonical-smiles=CC(=O)OC1=CC=CC=C1C(=O)O, inchi=InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12), iupac-name=2-acetyloxybenzoic acid\"}",
+    "ris": "TY  - DATA\nTI  - Aspirin - CAS Common Chemistry substance record\nAU  - CAS Common Chemistry\nPY  - 2026\nUR  - https://commonchemistry.cas.org/detail?cas_rn=50-78-2\nN1  - CAS RN 50-78-2; source: common_chemistry; retrieved: 2026-01-05; Retrieved from common_chemistry; CAS Common Chemistry (CC BY-NC 4.0)\nID  - BSYNRYMUTXBXSQ-UHFFFAOYSA-N\nKW  - cas=50-78-2\nKW  - inchikey=BSYNRYMUTXBXSQ-UHFFFAOYSA-N\nKW  - canonical-smiles=CC(=O)OC1=CC=CC=C1C(=O)O\nKW  - inchi=InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)\nKW  - iupac-name=2-acetyloxybenzoic acid\nER  - ",
     "ordering": [
       "title",
       "uri",
@@ -238,6 +244,9 @@
       ]
     },
     "bibitem": "<bibitem id=\"cas50782\" type=\"dataset\" schema-version=\"v1.5.6\">\n  <title type=\"main\">50-78-2 - example substance record</title>\n  <docidentifier type=\"example\">cas: 50-78-2</docidentifier>\n  <date type=\"accessed\">\n    <on>2026-01-05</on>\n  </date>\n  <contributor>\n    <role type=\"publisher\"/>\n    <organization>\n      <name>example</name>\n    </organization>\n  </contributor>\n  <note type=\"provenance\">Retrieved from example; version 2026.11; Example Data Source</note>\n  <keyword>\n    <vocab>cas=50-78-2</vocab>\n  </keyword>\n</bibitem>",
+    "bibtex": "@misc{example:cas:50-78-2,\n  title = {50-78-2 - example substance record},\n  year = {2026},\n  note = {cas: 50-78-2; source: example; retrieved: 2026-01-05; Retrieved from example; version 2026.11; Example Data Source}\n}",
+    "csl": "{\"id\":\"example:cas:50-78-2\",\"type\":\"dataset\",\"title\":\"50-78-2 - example substance record\",\"publisher\":\"example\",\"accessed\":{\"date-parts\":[[2026,1,5]]},\"note\":\"cas: 50-78-2; source: example; retrieved: 2026-01-05; Retrieved from example; version 2026.11; Example Data Source\",\"keyword\":\"cas=50-78-2\"}",
+    "ris": "TY  - DATA\nTI  - 50-78-2 - example substance record\nAU  - example\nPY  - 2026\nN1  - cas: 50-78-2; source: example; retrieved: 2026-01-05; Retrieved from example; version 2026.11; Example Data Source\nID  - example:cas:50-78-2\nKW  - cas=50-78-2\nER  - ",
     "ordering": [
       "title",
       "docidentifier",
@@ -273,6 +282,9 @@
       ]
     },
     "bibitem": "<bibitem id=\"cas50782\" type=\"dataset\" schema-version=\"v1.5.6\">\n  <title type=\"main\">50-78-2 - example substance record</title>\n  <docidentifier type=\"example\">cas: 50-78-2</docidentifier>\n  <date type=\"accessed\">\n    <on>2026-01-05</on>\n  </date>\n  <contributor>\n    <role type=\"publisher\"/>\n    <organization>\n      <name>example</name>\n    </organization>\n  </contributor>\n  <keyword>\n    <vocab>cas=50-78-2</vocab>\n  </keyword>\n</bibitem>",
+    "bibtex": "@misc{example:cas:50-78-2,\n  title = {50-78-2 - example substance record},\n  year = {2026},\n  note = {cas: 50-78-2; source: example; retrieved: 2026-01-05}\n}",
+    "csl": "{\"id\":\"example:cas:50-78-2\",\"type\":\"dataset\",\"title\":\"50-78-2 - example substance record\",\"publisher\":\"example\",\"accessed\":{\"date-parts\":[[2026,1,5]]},\"note\":\"cas: 50-78-2; source: example; retrieved: 2026-01-05\",\"keyword\":\"cas=50-78-2\"}",
+    "ris": "TY  - DATA\nTI  - 50-78-2 - example substance record\nAU  - example\nPY  - 2026\nN1  - cas: 50-78-2; source: example; retrieved: 2026-01-05\nID  - example:cas:50-78-2\nKW  - cas=50-78-2\nER  - ",
     "ordering": [
       "title",
       "docidentifier",
@@ -286,5 +298,232 @@
       "unattributed"
     ],
     "since": "0.11.0"
+  },
+  {
+    "id": "citation/wikidata-aspirin",
+    "substance": {
+      "type": "substance-record",
+      "preferredName": "aspirin",
+      "identifiers": [
+        {
+          "identifier": {
+            "type": "identifier",
+            "value": "Q18216",
+            "convention": "wikidata-qid"
+          },
+          "provenance": {
+            "type": "provenance",
+            "source": "wikidata",
+            "retrievedAt": "2026-01-05T09:30:00Z",
+            "attribution": "Wikidata (CC0 1.0)"
+          }
+        },
+        {
+          "identifier": {
+            "type": "identifier",
+            "value": "50-78-2",
+            "convention": "cas"
+          },
+          "provenance": {
+            "type": "provenance",
+            "source": "wikidata",
+            "retrievedAt": "2026-01-05T09:30:00Z",
+            "attribution": "Wikidata (CC0 1.0)"
+          }
+        },
+        {
+          "identifier": {
+            "type": "identifier",
+            "value": "BSYNRYMUTXBXSQ-UHFFFAOYSA-N",
+            "convention": "inchikey"
+          },
+          "provenance": {
+            "type": "provenance",
+            "source": "wikidata",
+            "retrievedAt": "2026-01-05T09:30:00Z",
+            "attribution": "Wikidata (CC0 1.0)"
+          }
+        },
+        {
+          "identifier": {
+            "type": "identifier",
+            "value": "InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)",
+            "convention": "inchi"
+          },
+          "provenance": {
+            "type": "provenance",
+            "source": "wikidata",
+            "retrievedAt": "2026-01-05T09:30:00Z",
+            "attribution": "Wikidata (CC0 1.0)"
+          }
+        },
+        {
+          "identifier": {
+            "type": "identifier",
+            "value": "CC(=O)OC1=CC=CC=C1C(=O)O",
+            "convention": "canonical-smiles"
+          },
+          "provenance": {
+            "type": "provenance",
+            "source": "wikidata",
+            "retrievedAt": "2026-01-05T09:30:00Z",
+            "attribution": "Wikidata (CC0 1.0)"
+          }
+        }
+      ]
+    },
+    "bibitem": "<bibitem id=\"WikidataQ18216\" type=\"dataset\" schema-version=\"v1.5.6\">\n  <title type=\"main\">aspirin - Wikidata, Wikimedia Foundation substance record</title>\n  <uri type=\"src\">https://www.wikidata.org/wiki/Q18216</uri>\n  <docidentifier type=\"wikidata\">Wikidata Q18216</docidentifier>\n  <date type=\"accessed\">\n    <on>2026-01-05</on>\n  </date>\n  <contributor>\n    <role type=\"publisher\"/>\n    <organization>\n      <name>Wikidata, Wikimedia Foundation</name>\n    </organization>\n  </contributor>\n  <note type=\"provenance\">Retrieved from wikidata; Wikidata (CC0 1.0)</note>\n  <keyword>\n    <vocab>wikidata-qid=Q18216</vocab>\n  </keyword>\n  <keyword>\n    <vocab>cas=50-78-2</vocab>\n  </keyword>\n  <keyword>\n    <vocab>inchikey=BSYNRYMUTXBXSQ-UHFFFAOYSA-N</vocab>\n  </keyword>\n  <keyword>\n    <vocab>inchi=InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)</vocab>\n  </keyword>\n  <keyword>\n    <vocab>canonical-smiles=CC(=O)OC1=CC=CC=C1C(=O)O</vocab>\n  </keyword>\n</bibitem>",
+    "bibtex": "@misc{BSYNRYMUTXBXSQ-UHFFFAOYSA-N,\n  title = {aspirin - Wikidata, Wikimedia Foundation substance record},\n  year = {2026},\n  howpublished = {\\url{https://www.wikidata.org/wiki/Q18216}},\n  note = {Wikidata Q18216; source: wikidata; retrieved: 2026-01-05; Retrieved from wikidata; Wikidata (CC0 1.0)}\n}",
+    "csl": "{\"id\":\"BSYNRYMUTXBXSQ-UHFFFAOYSA-N\",\"type\":\"dataset\",\"title\":\"aspirin - Wikidata, Wikimedia Foundation substance record\",\"publisher\":\"Wikidata, Wikimedia Foundation\",\"URL\":\"https://www.wikidata.org/wiki/Q18216\",\"accessed\":{\"date-parts\":[[2026,1,5]]},\"note\":\"Wikidata Q18216; source: wikidata; retrieved: 2026-01-05; Retrieved from wikidata; Wikidata (CC0 1.0)\",\"keyword\":\"wikidata-qid=Q18216, cas=50-78-2, inchikey=BSYNRYMUTXBXSQ-UHFFFAOYSA-N, inchi=InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12), canonical-smiles=CC(=O)OC1=CC=CC=C1C(=O)O\"}",
+    "ris": "TY  - DATA\nTI  - aspirin - Wikidata, Wikimedia Foundation substance record\nAU  - Wikidata, Wikimedia Foundation\nPY  - 2026\nUR  - https://www.wikidata.org/wiki/Q18216\nN1  - Wikidata Q18216; source: wikidata; retrieved: 2026-01-05; Retrieved from wikidata; Wikidata (CC0 1.0)\nID  - BSYNRYMUTXBXSQ-UHFFFAOYSA-N\nKW  - wikidata-qid=Q18216\nKW  - cas=50-78-2\nKW  - inchikey=BSYNRYMUTXBXSQ-UHFFFAOYSA-N\nKW  - inchi=InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)\nKW  - canonical-smiles=CC(=O)OC1=CC=CC=C1C(=O)O\nER  - ",
+    "tags": [
+      "citation",
+      "wikidata"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "citation/chebi-aspirin",
+    "substance": {
+      "type": "substance-record",
+      "preferredName": "acetylsalicylic acid",
+      "formula": "C9H8O4",
+      "molecularWeight": 180.159,
+      "identifiers": [
+        {
+          "identifier": {
+            "type": "identifier",
+            "value": "CHEBI:15365",
+            "convention": "chebi"
+          },
+          "provenance": {
+            "type": "provenance",
+            "source": "chebi",
+            "retrievedAt": "2026-01-05T09:30:00Z",
+            "attribution": "ChEBI (CC BY 4.0)"
+          }
+        },
+        {
+          "identifier": {
+            "type": "identifier",
+            "value": "BSYNRYMUTXBXSQ-UHFFFAOYSA-N",
+            "convention": "inchikey"
+          },
+          "provenance": {
+            "type": "provenance",
+            "source": "chebi",
+            "retrievedAt": "2026-01-05T09:30:00Z",
+            "attribution": "ChEBI (CC BY 4.0)"
+          }
+        },
+        {
+          "identifier": {
+            "type": "identifier",
+            "value": "InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)",
+            "convention": "inchi"
+          },
+          "provenance": {
+            "type": "provenance",
+            "source": "chebi",
+            "retrievedAt": "2026-01-05T09:30:00Z",
+            "attribution": "ChEBI (CC BY 4.0)"
+          }
+        },
+        {
+          "identifier": {
+            "type": "identifier",
+            "value": "CC(=O)Oc1ccccc1C(=O)O",
+            "convention": "canonical-smiles"
+          },
+          "provenance": {
+            "type": "provenance",
+            "source": "chebi",
+            "retrievedAt": "2026-01-05T09:30:00Z",
+            "attribution": "ChEBI (CC BY 4.0)"
+          }
+        }
+      ]
+    },
+    "bibitem": "<bibitem id=\"ChEBICHEBI15365\" type=\"dataset\" schema-version=\"v1.5.6\">\n  <title type=\"main\">acetylsalicylic acid - ChEBI, European Bioinformatics Institute (EMBL-EBI) substance record</title>\n  <uri type=\"src\">https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:15365</uri>\n  <docidentifier type=\"chebi\">ChEBI CHEBI:15365</docidentifier>\n  <date type=\"accessed\">\n    <on>2026-01-05</on>\n  </date>\n  <contributor>\n    <role type=\"publisher\"/>\n    <organization>\n      <name>ChEBI, European Bioinformatics Institute (EMBL-EBI)</name>\n    </organization>\n  </contributor>\n  <note type=\"provenance\">Retrieved from chebi; ChEBI (CC BY 4.0)</note>\n  <keyword>\n    <vocab>chebi=CHEBI:15365</vocab>\n  </keyword>\n  <keyword>\n    <vocab>inchikey=BSYNRYMUTXBXSQ-UHFFFAOYSA-N</vocab>\n  </keyword>\n  <keyword>\n    <vocab>inchi=InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)</vocab>\n  </keyword>\n  <keyword>\n    <vocab>canonical-smiles=CC(=O)Oc1ccccc1C(=O)O</vocab>\n  </keyword>\n</bibitem>",
+    "bibtex": "@misc{BSYNRYMUTXBXSQ-UHFFFAOYSA-N,\n  title = {acetylsalicylic acid - ChEBI, European Bioinformatics Institute (EMBL-EBI) substance record},\n  year = {2026},\n  howpublished = {\\url{https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:15365}},\n  note = {ChEBI CHEBI:15365; source: chebi; retrieved: 2026-01-05; Retrieved from chebi; ChEBI (CC BY 4.0)}\n}",
+    "csl": "{\"id\":\"BSYNRYMUTXBXSQ-UHFFFAOYSA-N\",\"type\":\"dataset\",\"title\":\"acetylsalicylic acid - ChEBI, European Bioinformatics Institute (EMBL-EBI) substance record\",\"publisher\":\"ChEBI, European Bioinformatics Institute (EMBL-EBI)\",\"URL\":\"https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:15365\",\"accessed\":{\"date-parts\":[[2026,1,5]]},\"note\":\"ChEBI CHEBI:15365; source: chebi; retrieved: 2026-01-05; Retrieved from chebi; ChEBI (CC BY 4.0)\",\"keyword\":\"chebi=CHEBI:15365, inchikey=BSYNRYMUTXBXSQ-UHFFFAOYSA-N, inchi=InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12), canonical-smiles=CC(=O)Oc1ccccc1C(=O)O\"}",
+    "ris": "TY  - DATA\nTI  - acetylsalicylic acid - ChEBI, European Bioinformatics Institute (EMBL-EBI) substance record\nAU  - ChEBI, European Bioinformatics Institute (EMBL-EBI)\nPY  - 2026\nUR  - https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:15365\nN1  - ChEBI CHEBI:15365; source: chebi; retrieved: 2026-01-05; Retrieved from chebi; ChEBI (CC BY 4.0)\nID  - BSYNRYMUTXBXSQ-UHFFFAOYSA-N\nKW  - chebi=CHEBI:15365\nKW  - inchikey=BSYNRYMUTXBXSQ-UHFFFAOYSA-N\nKW  - inchi=InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)\nKW  - canonical-smiles=CC(=O)Oc1ccccc1C(=O)O\nER  - ",
+    "tags": [
+      "citation",
+      "chebi"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "citation/chembl-aspirin",
+    "substance": {
+      "type": "substance-record",
+      "preferredName": "ASPIRIN",
+      "formula": "C9H8O4",
+      "molecularWeight": 180.16,
+      "identifiers": [
+        {
+          "identifier": {
+            "type": "identifier",
+            "value": "CHEMBL25",
+            "convention": "chembl"
+          },
+          "provenance": {
+            "type": "provenance",
+            "source": "chembl",
+            "retrievedAt": "2026-01-05T09:30:00Z",
+            "attribution": "ChEMBL (CC BY-SA 3.0)"
+          }
+        },
+        {
+          "identifier": {
+            "type": "identifier",
+            "value": "BSYNRYMUTXBXSQ-UHFFFAOYSA-N",
+            "convention": "inchikey"
+          },
+          "provenance": {
+            "type": "provenance",
+            "source": "chembl",
+            "retrievedAt": "2026-01-05T09:30:00Z",
+            "attribution": "ChEMBL (CC BY-SA 3.0)"
+          }
+        },
+        {
+          "identifier": {
+            "type": "identifier",
+            "value": "InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)",
+            "convention": "inchi"
+          },
+          "provenance": {
+            "type": "provenance",
+            "source": "chembl",
+            "retrievedAt": "2026-01-05T09:30:00Z",
+            "attribution": "ChEMBL (CC BY-SA 3.0)"
+          }
+        },
+        {
+          "identifier": {
+            "type": "identifier",
+            "value": "CC(=O)Oc1ccccc1C(=O)O",
+            "convention": "canonical-smiles"
+          },
+          "provenance": {
+            "type": "provenance",
+            "source": "chembl",
+            "retrievedAt": "2026-01-05T09:30:00Z",
+            "attribution": "ChEMBL (CC BY-SA 3.0)"
+          }
+        }
+      ]
+    },
+    "bibitem": "<bibitem id=\"ChEMBLCHEMBL25\" type=\"dataset\" schema-version=\"v1.5.6\">\n  <title type=\"main\">ASPIRIN - ChEMBL, European Bioinformatics Institute (EMBL-EBI) substance record</title>\n  <uri type=\"src\">https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL25/</uri>\n  <docidentifier type=\"chembl\">ChEMBL CHEMBL25</docidentifier>\n  <date type=\"accessed\">\n    <on>2026-01-05</on>\n  </date>\n  <contributor>\n    <role type=\"publisher\"/>\n    <organization>\n      <name>ChEMBL, European Bioinformatics Institute (EMBL-EBI)</name>\n    </organization>\n  </contributor>\n  <note type=\"provenance\">Retrieved from chembl; ChEMBL (CC BY-SA 3.0)</note>\n  <keyword>\n    <vocab>chembl=CHEMBL25</vocab>\n  </keyword>\n  <keyword>\n    <vocab>inchikey=BSYNRYMUTXBXSQ-UHFFFAOYSA-N</vocab>\n  </keyword>\n  <keyword>\n    <vocab>inchi=InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)</vocab>\n  </keyword>\n  <keyword>\n    <vocab>canonical-smiles=CC(=O)Oc1ccccc1C(=O)O</vocab>\n  </keyword>\n</bibitem>",
+    "bibtex": "@misc{BSYNRYMUTXBXSQ-UHFFFAOYSA-N,\n  title = {ASPIRIN - ChEMBL, European Bioinformatics Institute (EMBL-EBI) substance record},\n  year = {2026},\n  howpublished = {\\url{https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL25/}},\n  note = {ChEMBL CHEMBL25; source: chembl; retrieved: 2026-01-05; Retrieved from chembl; ChEMBL (CC BY-SA 3.0)}\n}",
+    "csl": "{\"id\":\"BSYNRYMUTXBXSQ-UHFFFAOYSA-N\",\"type\":\"dataset\",\"title\":\"ASPIRIN - ChEMBL, European Bioinformatics Institute (EMBL-EBI) substance record\",\"publisher\":\"ChEMBL, European Bioinformatics Institute (EMBL-EBI)\",\"URL\":\"https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL25/\",\"accessed\":{\"date-parts\":[[2026,1,5]]},\"note\":\"ChEMBL CHEMBL25; source: chembl; retrieved: 2026-01-05; Retrieved from chembl; ChEMBL (CC BY-SA 3.0)\",\"keyword\":\"chembl=CHEMBL25, inchikey=BSYNRYMUTXBXSQ-UHFFFAOYSA-N, inchi=InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12), canonical-smiles=CC(=O)Oc1ccccc1C(=O)O\"}",
+    "ris": "TY  - DATA\nTI  - ASPIRIN - ChEMBL, European Bioinformatics Institute (EMBL-EBI) substance record\nAU  - ChEMBL, European Bioinformatics Institute (EMBL-EBI)\nPY  - 2026\nUR  - https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL25/\nN1  - ChEMBL CHEMBL25; source: chembl; retrieved: 2026-01-05; Retrieved from chembl; ChEMBL (CC BY-SA 3.0)\nID  - BSYNRYMUTXBXSQ-UHFFFAOYSA-N\nKW  - chembl=CHEMBL25\nKW  - inchikey=BSYNRYMUTXBXSQ-UHFFFAOYSA-N\nKW  - inchi=InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)\nKW  - canonical-smiles=CC(=O)Oc1ccccc1C(=O)O\nER  - ",
+    "tags": [
+      "citation",
+      "chembl"
+    ],
+    "since": "0.37.0"
   }
 ]

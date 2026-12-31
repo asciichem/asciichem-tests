@@ -30,7 +30,7 @@ properties:
   since:
     type: string
   source:
-    enum: [pubchem, common_chemistry, opsin]
+    enum: [pubchem, common_chemistry, opsin, wikidata, chebi, chembl]
     description: The resolver source adapter the fixture exercises.
   convention:
     type: string
