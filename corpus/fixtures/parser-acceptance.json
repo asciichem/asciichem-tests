@@ -84,5 +84,9 @@
   { "id": "reject/electron/systematic-element-name", "input": "Uue", "parses": false, "tags": ["reject", "electron", "atom"], "since": "0.37.0" },
   { "id": "reject/cell/no-salt-bridge", "input": "Zn(s) | Zn^2+(aq)", "parses": false, "tags": ["reject", "cell"], "since": "0.37.0" },
   { "id": "reject/cell/bare-salt-bridge", "input": "||", "parses": false, "tags": ["reject", "cell"], "since": "0.37.0" },
-  { "id": "reject/cell/dangling-salt-bridge", "input": "Zn(s) || Cu(s) ||", "parses": false, "tags": ["reject", "cell"], "since": "0.37.0" }
+  { "id": "reject/cell/dangling-salt-bridge", "input": "Zn(s) || Cu(s) ||", "parses": false, "tags": ["reject", "cell"], "since": "0.37.0" },
+  { "id": "atom/atom-map", "input": "C@map(1)", "parses": true, "roundTrip": true, "tags": ["atom-map"], "since": "0.37.0" },
+  { "id": "atom/atom-map-charged", "input": "Fe^3+@map(12)", "parses": true, "roundTrip": true, "tags": ["atom-map"], "since": "0.37.0" },
+  { "id": "reject/atom-map/empty", "input": "C@map()", "parses": false, "tags": ["reject", "atom-map"], "since": "0.37.0" },
+  { "id": "reject/atom-map/non-numeric", "input": "C@map(x)", "parses": false, "tags": ["reject", "atom-map"], "since": "0.37.0" }
 ]

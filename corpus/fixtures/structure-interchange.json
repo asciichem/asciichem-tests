@@ -1,0 +1,342 @@
+[
+  {
+    "id": "reaction-smiles/ester",
+    "reactionSmiles": "CCO>>C=O",
+    "parses": true,
+    "text": "C-C-O -> C=O",
+    "writtenReactionSmiles": "CCO>>C=O",
+    "roundTrip": true,
+    "tags": [
+      "reaction-smiles",
+      "interchange"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "reaction-smiles/agent",
+    "reactionSmiles": "CCO>O>C=O",
+    "parses": true,
+    "text": "C-C-O ->[O] C=O",
+    "writtenReactionSmiles": "CCO>O>C=O",
+    "roundTrip": true,
+    "tags": [
+      "reaction-smiles",
+      "interchange"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "reaction-smiles/atom-maps",
+    "reactionSmiles": "[CH3:1][OH:2]>>[CH3:1]O",
+    "parses": true,
+    "text": "C@map(1)-O@map(2) -> C@map(1)-O",
+    "writtenReactionSmiles": "[CH3:1][OH:2]>>[CH3:1]O",
+    "roundTrip": true,
+    "tags": [
+      "reaction-smiles",
+      "atom-map",
+      "interchange"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "reaction-smiles/multi-agent",
+    "reactionSmiles": "CCO>O.O>C=O",
+    "parses": true,
+    "text": "C-C-O ->[O . O] C=O",
+    "writtenReactionSmiles": "CCO>O.O>C=O",
+    "roundTrip": true,
+    "tags": [
+      "reaction-smiles",
+      "interchange"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "reaction-smiles/two-components",
+    "reactionSmiles": "CC(=O)O.OCC>N>CC(=O)OCC",
+    "parses": true,
+    "text": "C-C(=O)-O + O-C-C ->[N] C-C(=O)-O-C-C",
+    "writtenReactionSmiles": "CC(=O)O.OCC>N>CC(=O)OCC",
+    "roundTrip": true,
+    "tags": [
+      "reaction-smiles",
+      "interchange"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "reaction-smiles/reject-one-arrow",
+    "reactionSmiles": "CCO>C=O",
+    "parses": false,
+    "errorIncludes": [
+      "two '>'"
+    ],
+    "tags": [
+      "reaction-smiles",
+      "reject"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "reaction-smiles/reject-empty-reactants",
+    "reactionSmiles": ">O>C=O",
+    "parses": false,
+    "errorIncludes": [
+      "at least one reactant"
+    ],
+    "tags": [
+      "reaction-smiles",
+      "reject"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "reaction-smiles/reject-empty-products",
+    "reactionSmiles": "CCO>O>",
+    "parses": false,
+    "errorIncludes": [
+      "at least one reactant"
+    ],
+    "tags": [
+      "reaction-smiles",
+      "reject"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "smarts/acetic-acid",
+    "smarts": "CC(=O)O",
+    "parses": true,
+    "text": "C-C(=O)-O",
+    "tags": [
+      "smarts",
+      "interchange"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "smarts/atom-map",
+    "smarts": "[C:1]O",
+    "parses": true,
+    "text": "C@map(1)-O",
+    "tags": [
+      "smarts",
+      "atom-map",
+      "interchange"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "smarts/reject-wildcard",
+    "smarts": "*CC",
+    "parses": false,
+    "errorIncludes": [
+      "SMARTS"
+    ],
+    "tags": [
+      "smarts",
+      "reject"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "smarts/reject-atomic-number",
+    "smarts": "[#6]C",
+    "parses": false,
+    "errorIncludes": [
+      "SMARTS"
+    ],
+    "tags": [
+      "smarts",
+      "reject"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "smarts/reject-any-bond",
+    "smarts": "CC~C",
+    "parses": false,
+    "errorIncludes": [
+      "SMARTS"
+    ],
+    "tags": [
+      "smarts",
+      "reject"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "smarts/reject-not",
+    "smarts": "[!C]",
+    "parses": false,
+    "errorIncludes": [
+      "SMARTS"
+    ],
+    "tags": [
+      "smarts",
+      "reject"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "smarts/reject-recursive",
+    "smarts": "[$(C)]",
+    "parses": false,
+    "errorIncludes": [
+      "SMARTS"
+    ],
+    "tags": [
+      "smarts",
+      "reject"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "smarts/reject-ring-query",
+    "smarts": "[R]",
+    "parses": false,
+    "errorIncludes": [
+      "SMARTS"
+    ],
+    "tags": [
+      "smarts",
+      "reject"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "smarts/reject-h-count",
+    "smarts": "[h]",
+    "parses": false,
+    "errorIncludes": [
+      "SMARTS"
+    ],
+    "tags": [
+      "smarts",
+      "reject"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "sdf/two-records",
+    "sdf": "ethanol\n  AsciiChem\n\n  3  2  0  0  0  0  0  0  0  0999 V2000\n    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.5000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.0000    1.0000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0  0  0  0  0  0  0  0\n  2  3  1  0  0  0  0  0  0  0  0\nM  END\n$$$$\nwater\n  AsciiChem\n\n  1  0  0  0  0  0  0  0  0  0999 V2000\n    0.0000    0.0000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\nM  END\n$$$$\n",
+    "parses": true,
+    "texts": [
+      "C@(0,0,0)-C@(1.5,0,0)-O@(2,1,0)",
+      "O@(0,0,0)"
+    ],
+    "roundTrip": true,
+    "tags": [
+      "sdf",
+      "interchange"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "sdf/reject-malformed",
+    "sdf": "not a molfile\n",
+    "parses": false,
+    "tags": [
+      "sdf",
+      "reject"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "xyz/water",
+    "xyz": "3\nwater\nO 0.0 0.0 0.1173\nH 0.0 0.7572 -0.4692\nH 0.0 -0.7572 -0.4692\n",
+    "parses": true,
+    "texts": [
+      "O@(0,0,0.1173)H@(0,0.7572,-0.4692)H@(0,-0.7572,-0.4692)"
+    ],
+    "writtenXyz": "3\n\nO 0.000000 0.000000 0.117300\nH 0.000000 0.757200 -0.469200\nH 0.000000 -0.757200 -0.469200\n",
+    "roundTrip": true,
+    "tags": [
+      "xyz",
+      "interchange"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "xyz/multi-record",
+    "xyz": "3\nwater\nO 0.0 0.0 0.1173\nH 0.0 0.7572 -0.4692\nH 0.0 -0.7572 -0.4692\n2\nhcl\nH 1.0 0.0 0.0\nCl 2.0 0.0 0.0\n",
+    "parses": true,
+    "texts": [
+      "O@(0,0,0.1173)H@(0,0.7572,-0.4692)H@(0,-0.7572,-0.4692)",
+      "H@(1,0,0)Cl@(2,0,0)"
+    ],
+    "writtenXyz": "3\n\nO 0.000000 0.000000 0.117300\nH 0.000000 0.757200 -0.469200\nH 0.000000 -0.757200 -0.469200\n2\n\nH 1.000000 0.000000 0.000000\nCl 2.000000 0.000000 0.000000\n",
+    "roundTrip": true,
+    "tags": [
+      "xyz",
+      "interchange"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "xyz/reject-count",
+    "xyz": "x\ncomment\n",
+    "parses": false,
+    "errorIncludes": [
+      "atom count"
+    ],
+    "tags": [
+      "xyz",
+      "reject"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "xyz/reject-short",
+    "xyz": "2\ncomment\nH 0 0 0\n",
+    "parses": false,
+    "errorIncludes": [
+      "expected 2 atom lines"
+    ],
+    "tags": [
+      "xyz",
+      "reject"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "xyz/reject-number",
+    "xyz": "1\ncomment\nC a 0 0\n",
+    "parses": false,
+    "errorIncludes": [
+      "not a number"
+    ],
+    "tags": [
+      "xyz",
+      "reject"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "xyz/reject-element",
+    "xyz": "1\ncomment\n9 0 0 0\n",
+    "parses": false,
+    "errorIncludes": [
+      "invalid element"
+    ],
+    "tags": [
+      "xyz",
+      "reject"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "xyz/reject-no-comment",
+    "xyz": "1\n",
+    "parses": false,
+    "errorIncludes": [
+      "comment line"
+    ],
+    "tags": [
+      "xyz",
+      "reject"
+    ],
+    "since": "0.37.0"
+  }
+]

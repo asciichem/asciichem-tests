@@ -656,5 +656,29 @@
       "round-trip"
     ],
     "since": "0.37.0"
+  },
+  {
+    "id": "cml/atom-map/neutral",
+    "input": "C@map(1)",
+    "parses": true,
+    "cmlRoundTrip": true,
+    "tags": [
+      "cml",
+      "round-trip",
+      "atom-map"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "cml/atom-map/charged",
+    "input": "Fe^3+@map(12)",
+    "parses": true,
+    "cmlRoundTrip": true,
+    "tags": [
+      "cml",
+      "round-trip",
+      "atom-map"
+    ],
+    "since": "0.37.0"
   }
 ]

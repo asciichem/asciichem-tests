@@ -486,5 +486,27 @@
     "smilesRoundTrip": true,
     "inchi": "InChI=1S/C8H14/c1-7-5-3-4-6-8(7)2/h3-4,7-8H,5-6H2,1-2H3",
     "text": "C1=C-C-C(-C)-C(-C)-C1"
+  },
+  {
+    "id": "structure/smiles/atom-map",
+    "smiles": "[C:1]O",
+    "parses": true,
+    "tags": [
+      "atom-map"
+    ],
+    "since": "0.37.0",
+    "smilesRoundTrip": true,
+    "text": "C@map(1)-O"
+  },
+  {
+    "id": "structure/smiles/atom-map-isotope",
+    "smiles": "[13CH4:9]",
+    "parses": true,
+    "tags": [
+      "atom-map",
+      "isotope"
+    ],
+    "since": "0.37.0",
+    "smilesRoundTrip": true
   }
 ]
