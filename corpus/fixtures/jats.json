@@ -1,0 +1,65 @@
+[
+  {
+    "id": "jats/embedded-math",
+    "input": "`K_c = 1`",
+    "parses": true,
+    "roundTrip": true,
+    "referenceRender": true,
+    "jats": "<alternatives><math xmlns=\"http://www.w3.org/1998/Math/MathML\">\n  <mrow>\n    <mrow>\n      <msub xmlns=\"http://www.w3.org/1998/Math/MathML\">\n        <mi>K</mi>\n        <mi>c</mi>\n      </msub>\n      <mo xmlns=\"http://www.w3.org/1998/Math/MathML\">=</mo>\n      <mn xmlns=\"http://www.w3.org/1998/Math/MathML\">1</mn>\n    </mrow>\n  </mrow>\n</math></alternatives>",
+    "tags": [
+      "jats",
+      "embedded-math"
+    ],
+    "since": "0.38.0"
+  },
+  {
+    "id": "jats/text",
+    "input": "\"hello <world> & friends\"",
+    "parses": true,
+    "jats": "<alternatives>hello &lt;world&gt; &amp; friends</alternatives>",
+    "tags": [
+      "jats",
+      "text"
+    ],
+    "since": "0.38.0"
+  },
+  {
+    "id": "jats/structure",
+    "input": "H_2O",
+    "parses": true,
+    "jatsIncludes": [
+      "<alternatives xmlns:xlink=\"http://www.w3.org/1999/xlink\">",
+      "<math xmlns=\"http://www.w3.org/1998/Math/MathML\">",
+      "<inline-graphic xlink:href=\"data:image/svg+xml;base64,",
+      "</alternatives>"
+    ],
+    "jatsOmits": [
+      "<?xml"
+    ],
+    "tags": [
+      "jats",
+      "structure"
+    ],
+    "since": "0.38.0"
+  },
+  {
+    "id": "jats/reaction",
+    "input": "H_2 + O_2 -> H_2O",
+    "parses": true,
+    "jatsIncludes": [
+      "<disp-formula>",
+      "<alternatives xmlns:xlink=\"http://www.w3.org/1999/xlink\">",
+      "<math xmlns=\"http://www.w3.org/1998/Math/MathML\">",
+      "<inline-graphic xlink:href=\"data:image/svg+xml;base64,",
+      "</alternatives></disp-formula>"
+    ],
+    "jatsOmits": [
+      "<?xml"
+    ],
+    "tags": [
+      "jats",
+      "reaction"
+    ],
+    "since": "0.38.0"
+  }
+]

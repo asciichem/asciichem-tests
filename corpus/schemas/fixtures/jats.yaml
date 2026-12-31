@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://json-schema.org/draft/2020-12/schema
+# JATS-compatible inline output golden cases: byte-exact (`jats`) or
+# structural (`jatsIncludes` / `jatsOmits`) expectations of the
+# reference implementation. Structures and reactions embed the
+# implementation's own SVG rendering as a base64 data URI, so those
+# rows are checked structurally rather than byte-for-byte.
+---
+$id: https://github.com/asciichem/asciichem-tests/v1/fixtures/jats
+title: AsciiChem JATS golden fixture
+type: object
+required: [id, input, parses]
+additionalProperties: false
+properties:
+  id:
+    type: string
+    pattern: "^[a-z0-9][a-z0-9/-]*$"
+  tags:
+    type: array
+    items: { type: string }
+  since:
+    type: string
+  input:
+    type: string
+  parses:
+    type: boolean
+  roundTrip:
+    type: boolean
+  referenceRender:
+    type: boolean
+    description: >
+      The golden embeds the reference implementation's math-engine
+      output (Plurimath MathML). Implementations without an embedded
+      math engine skip the row.
+  jats:
+    type: string
+    description: byte-exact golden; implementations compare as strings.
+  jatsIncludes:
+    type: array
+    minItems: 1
+    items: { type: string }
+    description: Every entry must appear in the output.
+  jatsOmits:
+    type: array
+    minItems: 1
+    items: { type: string }
+    description: No entry may appear in the output.
