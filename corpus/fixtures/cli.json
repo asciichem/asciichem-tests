@@ -670,5 +670,68 @@
       "quantities"
     ],
     "since": "0.36.0"
+  },
+  {
+    "id": "cli/convert-omml-rejects-plain",
+    "invocation": [
+      "convert",
+      "-i",
+      "H_2O",
+      "-t",
+      "omml"
+    ],
+    "exit": 2,
+    "stderrIncludes": [
+      "omml output needs embedded math"
+    ],
+    "tags": [
+      "cli",
+      "convert",
+      "omml"
+    ],
+    "since": "0.38.0"
+  },
+  {
+    "id": "cli/convert-jats-structure",
+    "invocation": [
+      "convert",
+      "-i",
+      "H_2O",
+      "-t",
+      "jats"
+    ],
+    "exit": 0,
+    "stdoutIncludes": [
+      "<alternatives",
+      "<inline-graphic",
+      "data:image/svg+xml;base64,"
+    ],
+    "tags": [
+      "cli",
+      "convert",
+      "jats"
+    ],
+    "since": "0.38.0"
+  },
+  {
+    "id": "cli/convert-jats-reaction",
+    "invocation": [
+      "convert",
+      "-i",
+      "H_2 + O_2 -> H_2O",
+      "-t",
+      "jats"
+    ],
+    "exit": 0,
+    "stdoutIncludes": [
+      "<disp-formula>",
+      "<inline-graphic"
+    ],
+    "tags": [
+      "cli",
+      "convert",
+      "jats"
+    ],
+    "since": "0.38.0"
   }
 ]
