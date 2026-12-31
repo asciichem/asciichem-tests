@@ -1,0 +1,583 @@
+[
+  {
+    "id": "mhchem/water",
+    "mhchem": "\\ce{H2O}",
+    "parses": true,
+    "text": "H_2O",
+    "roundTrip": true,
+    "tags": [
+      "mhchem",
+      "formula"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/calcium-charge-braced",
+    "mhchem": "\\ce{Ca^{2+}}",
+    "parses": true,
+    "text": "Ca^2+",
+    "roundTrip": true,
+    "tags": [
+      "mhchem",
+      "charge"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/sulfate",
+    "mhchem": "\\ce{SO4^2-}",
+    "parses": true,
+    "text": "SO_4^2-",
+    "roundTrip": true,
+    "tags": [
+      "mhchem",
+      "charge",
+      "subscript"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/isotope-prefix",
+    "mhchem": "\\ce{^{14}C}",
+    "parses": true,
+    "text": "^14C",
+    "roundTrip": true,
+    "tags": [
+      "mhchem",
+      "isotope"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/isotope-unbraced",
+    "mhchem": "\\ce{^14C}",
+    "parses": true,
+    "text": "^14C",
+    "roundTrip": true,
+    "tags": [
+      "mhchem",
+      "isotope"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/isotope-left-subscript",
+    "mhchem": "\\ce{^{14}_{6}C}",
+    "parses": true,
+    "text": "^14_6C",
+    "roundTrip": true,
+    "tags": [
+      "mhchem",
+      "isotope",
+      "atomic-number"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/coefficient",
+    "mhchem": "\\ce{2 H2O}",
+    "parses": true,
+    "text": "2H_2O",
+    "roundTrip": true,
+    "tags": [
+      "mhchem",
+      "coefficient"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/phase-liquid",
+    "mhchem": "\\ce{H2O(l)}",
+    "parses": true,
+    "text": "H_2O(l)",
+    "roundTrip": true,
+    "tags": [
+      "mhchem",
+      "phase"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/phase-aqueous",
+    "mhchem": "\\ce{NaCl(aq)}",
+    "parses": true,
+    "text": "NaCl(aq)",
+    "roundTrip": true,
+    "tags": [
+      "mhchem",
+      "phase"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/phase-latex-text",
+    "mhchem": "\\ce{H2O\\text{(l)}}",
+    "parses": true,
+    "text": "H_2O(l)",
+    "roundTrip": true,
+    "tags": [
+      "mhchem",
+      "phase",
+      "latex"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/group-hydroxide",
+    "mhchem": "\\ce{Ca(OH)2}",
+    "parses": true,
+    "text": "Ca(OH)_2",
+    "roundTrip": true,
+    "tags": [
+      "mhchem",
+      "group"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/group-ammonium",
+    "mhchem": "\\ce{(NH4)2SO4}",
+    "parses": true,
+    "text": "(NH_4)_2SO_4",
+    "roundTrip": true,
+    "tags": [
+      "mhchem",
+      "group"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/ion-sodium",
+    "mhchem": "\\ce{Na+}",
+    "parses": true,
+    "text": "Na^+",
+    "roundTrip": true,
+    "tags": [
+      "mhchem",
+      "charge"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/iron-charge",
+    "mhchem": "\\ce{Fe3+}",
+    "parses": true,
+    "text": "Fe^3+",
+    "roundTrip": true,
+    "tags": [
+      "mhchem",
+      "charge"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/adduct-hydrate",
+    "mhchem": "\\ce{CuSO4.5H2O}",
+    "parses": true,
+    "text": "CuSO_4 . 5H_2O",
+    "roundTrip": true,
+    "tags": [
+      "mhchem",
+      "adduct"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/adduct-cdot",
+    "mhchem": "\\ce{CuSO4\\cdot 5H2O}",
+    "parses": true,
+    "text": "CuSO_4 . 5H_2O",
+    "roundTrip": true,
+    "tags": [
+      "mhchem",
+      "adduct",
+      "latex"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/reaction-combustion",
+    "mhchem": "\\ce{2H2 + O2 -> 2H2O}",
+    "parses": true,
+    "text": "2H_2 + O_2 -> 2H_2O",
+    "roundTrip": true,
+    "tags": [
+      "mhchem",
+      "reaction"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/reaction-equilibrium",
+    "mhchem": "\\ce{A <=> B}",
+    "parses": true,
+    "text": "A <=> B",
+    "roundTrip": true,
+    "tags": [
+      "mhchem",
+      "reaction"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/reaction-shifted-right",
+    "mhchem": "\\ce{A <=>> B}",
+    "parses": true,
+    "text": "A <=> B",
+    "roundTrip": true,
+    "tags": [
+      "mhchem",
+      "reaction",
+      "arrow"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/reaction-shifted-left",
+    "mhchem": "\\ce{A <<=> B}",
+    "parses": true,
+    "text": "A <=> B",
+    "roundTrip": true,
+    "tags": [
+      "mhchem",
+      "reaction",
+      "arrow"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/reaction-conditions",
+    "mhchem": "\\ce{A ->[cat: Pd][water] B}",
+    "parses": true,
+    "text": "A ->[cat: Pd][water] B",
+    "roundTrip": true,
+    "tags": [
+      "mhchem",
+      "reaction",
+      "conditions"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/reaction-cascade",
+    "mhchem": "\\ce{A -> B -> C}",
+    "parses": true,
+    "text": "A -> B -> C",
+    "roundTrip": true,
+    "tags": [
+      "mhchem",
+      "reaction",
+      "cascade"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/redox",
+    "mhchem": "\\ce{MnO4^- + Fe^2+ + H^+ -> Mn^2+ + Fe^3+ + H2O}",
+    "parses": true,
+    "text": "MnO_4^- + Fe^2+ + H^+ -> Mn^2+ + Fe^3+ + H_2O",
+    "roundTrip": true,
+    "tags": [
+      "mhchem",
+      "reaction",
+      "charge"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/bond-dative-command",
+    "mhchem": "\\ce{A\\bond{->}B}",
+    "parses": true,
+    "text": "A~>B",
+    "roundTrip": true,
+    "tags": [
+      "mhchem",
+      "bond"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/bond-wavy",
+    "mhchem": "\\ce{A\\bond{~}B}",
+    "parses": true,
+    "text": "A~~B",
+    "roundTrip": true,
+    "tags": [
+      "mhchem",
+      "bond"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/bond-triple-equiv",
+    "mhchem": "\\ce{A\\equiv{}B}",
+    "parses": true,
+    "text": "A#B",
+    "roundTrip": true,
+    "tags": [
+      "mhchem",
+      "bond",
+      "latex"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/bond-dash",
+    "mhchem": "\\ce{A-B}",
+    "parses": true,
+    "text": "A-B",
+    "roundTrip": true,
+    "tags": [
+      "mhchem",
+      "bond"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/math-pu",
+    "mhchem": "\\pu{123 kJ mol-1}",
+    "parses": true,
+    "text": "`123 kJ mol-1`",
+    "roundTrip": false,
+    "tags": [
+      "mhchem",
+      "math"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/math-dollar",
+    "mhchem": "\\ce{$123 kJ mol-1$}",
+    "parses": true,
+    "text": "`123 kJ mol-1`",
+    "roundTrip": false,
+    "tags": [
+      "mhchem",
+      "math"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/macros-sequence",
+    "mhchem": "\\ce{H2O} \\pu{18 g mol-1}",
+    "parses": true,
+    "text": "H_2O `18 g mol-1`",
+    "roundTrip": false,
+    "tags": [
+      "mhchem",
+      "math"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/reaction-below-only",
+    "mhchem": "\\ce{A ->[][water] B}",
+    "parses": true,
+    "text": "A ->[][water] B",
+    "roundTrip": false,
+    "tags": [
+      "mhchem",
+      "reaction",
+      "conditions"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/reject-text-outside",
+    "mhchem": "H2O",
+    "parses": false,
+    "errorIncludes": [
+      "expected \\ce{...} or \\pu{...}",
+      "at character 1"
+    ],
+    "tags": [
+      "mhchem",
+      "reject",
+      "outside"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/reject-empty",
+    "mhchem": "",
+    "parses": false,
+    "errorIncludes": [
+      "mhchem: input is empty at character 1"
+    ],
+    "tags": [
+      "mhchem",
+      "reject",
+      "outside"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/reject-unterminated-macro",
+    "mhchem": "\\ce{H2O",
+    "parses": false,
+    "errorIncludes": [
+      "unterminated macro group at character 1"
+    ],
+    "tags": [
+      "mhchem",
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/reject-empty-ce",
+    "mhchem": "\\ce{}",
+    "parses": false,
+    "errorIncludes": [
+      "expected a chemical formula at character 5"
+    ],
+    "tags": [
+      "mhchem",
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/reject-unknown-command",
+    "mhchem": "\\ce{\\frac{A}{B}}",
+    "parses": false,
+    "errorIncludes": [
+      "unsupported command \\frac at character 5"
+    ],
+    "tags": [
+      "mhchem",
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/reject-unsupported-construct",
+    "mhchem": "\\ce{H2O2%}",
+    "parses": false,
+    "errorIncludes": [
+      "unsupported construct \"%\" at character 9"
+    ],
+    "tags": [
+      "mhchem",
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/reject-group-charge",
+    "mhchem": "\\ce{[Fe(CN)6]^4-}",
+    "parses": false,
+    "errorIncludes": [
+      "charge on a group is unsupported at character 14"
+    ],
+    "tags": [
+      "mhchem",
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/reject-missing-product",
+    "mhchem": "\\ce{A ->}",
+    "parses": false,
+    "errorIncludes": [
+      "missing product after arrow at character 9"
+    ],
+    "tags": [
+      "mhchem",
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/reject-unterminated-conditions",
+    "mhchem": "\\ce{A ->[unterminated B}",
+    "parses": false,
+    "errorIncludes": [
+      "unterminated arrow conditions at character 9"
+    ],
+    "tags": [
+      "mhchem",
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/reject-condition-command",
+    "mhchem": "\\ce{A ->[\\frac{x}{y}] B}",
+    "parses": false,
+    "errorIncludes": [
+      "command in arrow conditions is unsupported at character 10"
+    ],
+    "tags": [
+      "mhchem",
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/reject-bad-bond-command",
+    "mhchem": "\\ce{\\bond{xyz}}",
+    "parses": false,
+    "errorIncludes": [
+      "unsupported \\bond{xyz} at character 5"
+    ],
+    "tags": [
+      "mhchem",
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/reject-bad-subscript",
+    "mhchem": "\\ce{H_{x}}",
+    "parses": false,
+    "errorIncludes": [
+      "unsupported subscript \"x\" at character 6"
+    ],
+    "tags": [
+      "mhchem",
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/reject-bad-superscript",
+    "mhchem": "\\ce{A^2}",
+    "parses": false,
+    "errorIncludes": [
+      "unsupported superscript \"2\" at character 6"
+    ],
+    "tags": [
+      "mhchem",
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/reject-dangling-isotope",
+    "mhchem": "\\ce{^14}",
+    "parses": false,
+    "errorIncludes": [
+      "isotope prefix without a following element at character 5"
+    ],
+    "tags": [
+      "mhchem",
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "mhchem/reject-empty-math",
+    "mhchem": "\\pu{}",
+    "parses": false,
+    "errorIncludes": [
+      "empty \\pu{} at character 1"
+    ],
+    "tags": [
+      "mhchem",
+      "reject"
+    ],
+    "since": "0.36.0"
+  }
+]
