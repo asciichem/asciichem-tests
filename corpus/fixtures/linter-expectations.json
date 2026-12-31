@@ -317,5 +317,62 @@
     "lint": [],
     "tags": ["lint", "charge"],
     "since": "0.37.0"
+  },
+  {
+    "id": "lint/mapped-flow-clean",
+    "input": "mechanism{\n  s1: C@map(1)-Br@map(2) + O@map(3) -> C@map(1)-O@map(3) + Br@map(2) | flow: :2 > :3\n}",
+    "parses": true,
+    "lint": [],
+    "tags": ["lint", "mechanism", "flow"],
+    "since": "0.37.0"
+  },
+  {
+    "id": "lint/mapped-flow-source-not-broken",
+    "input": "mechanism{\n  s1: C@map(1)-Br@map(2) + O@map(3) -> C@map(1)-O@map(3) + Br@map(2) | flow: :1 > :3\n}",
+    "parses": true,
+    "lint": [{ "severity": "error", "messageIncludes": "flow-source-not-broken" }],
+    "tags": ["lint", "mechanism", "flow"],
+    "since": "0.37.0"
+  },
+  {
+    "id": "lint/mapped-flow-target-not-formed",
+    "input": "mechanism{\n  s1: C@map(1)-Br@map(2) + O@map(3) -> C@map(1)-O@map(3) + Br@map(2) | flow: :2 > :1\n}",
+    "parses": true,
+    "lint": [{ "severity": "error", "messageIncludes": "flow-target-not-formed" }],
+    "tags": ["lint", "mechanism", "flow"],
+    "since": "0.37.0"
+  },
+  {
+    "id": "lint/mapped-flow-unmapped-source",
+    "input": "mechanism{\n  s1: C@map(1)-Br@map(2) + O@map(3) -> C@map(1)-O@map(3) + Br@map(2) | flow: :9 > :3\n}",
+    "parses": true,
+    "lint": [{ "severity": "error", "messageIncludes": "unmapped-flow" }],
+    "tags": ["lint", "mechanism", "flow"],
+    "since": "0.37.0"
+  },
+  {
+    "id": "lint/mapped-flow-unmapped-target",
+    "input": "mechanism{\n  s1: C@map(1)-Br@map(2) + O@map(3) -> C@map(1)-O@map(3) + Br@map(2) | flow: :2 > :9\n}",
+    "parses": true,
+    "lint": [{ "severity": "error", "messageIncludes": "unmapped-flow" }],
+    "tags": ["lint", "mechanism", "flow"],
+    "since": "0.37.0"
+  },
+  {
+    "id": "lint/mapped-flow-plain-endpoint",
+    "input": "mechanism{\n  s1: C-Br -> C + Br | flow: C-Br > C\n}",
+    "parses": true,
+    "lint": [{ "severity": "warning", "messageIncludes": "unmapped-flow" }],
+    "tags": ["lint", "mechanism", "flow"],
+    "since": "0.37.0"
+  },
+  {
+    "id": "lint/mapped-flow-plain-and-failed-mapped",
+    "input": "mechanism{\n  s1: C@map(1)-Br@map(2) + O@map(3) -> C@map(1)-O@map(3) + Br@map(2) | flow: C-Br > :1\n}",
+    "parses": true,
+    "lint": [{ "severity": "error", "messageIncludes": "flow-target-not-formed" },
+               { "severity": "warning", "messageIncludes": "unmapped-flow" }],
+    "tags": ["lint", "mechanism", "flow"],
+    "since": "0.37.0"
   }
 ]

@@ -680,5 +680,18 @@
       "atom-map"
     ],
     "since": "0.37.0"
+  },
+  {
+    "id": "cml/mapped-mechanism-flow",
+    "input": "mechanism{\n  s1: C@map(1)-Br@map(2) + O@map(3) -> C@map(1)-O@map(3) + Br@map(2) | flow: :2 > :3\n}",
+    "parses": true,
+    "cmlRoundTrip": true,
+    "tags": [
+      "cml",
+      "round-trip",
+      "mechanism",
+      "atom-map"
+    ],
+    "since": "0.37.0"
   }
 ]

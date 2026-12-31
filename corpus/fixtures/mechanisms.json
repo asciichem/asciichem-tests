@@ -55,5 +55,48 @@
     "flows": {
       "step1": []
     }
+  },
+  {
+    "id": "mechanism/mapped-flows",
+    "input": "mechanism{\n  s1: C@map(1)-Br@map(2) + O@map(3) -> C@map(1)-O@map(3) + Br@map(2) | flow: :2 > :3\n}",
+    "parses": true,
+    "roundTrip": true,
+    "tags": [
+      "mechanism",
+      "electron-flow",
+      "atom-map"
+    ],
+    "since": "0.37.0",
+    "flows": {
+      "s1": [
+        {
+          "source": ":2",
+          "target": ":3",
+          "sourceAtomMap": "2",
+          "targetAtomMap": "3"
+        }
+      ]
+    }
+  },
+  {
+    "id": "mechanism/mixed-mapped-flow",
+    "input": "mechanism{\n  s1: C@map(1)-Br@map(2) -> C@map(1) + Br@map(2) | flow: C-Br > :1\n}",
+    "parses": true,
+    "roundTrip": true,
+    "tags": [
+      "mechanism",
+      "electron-flow",
+      "atom-map"
+    ],
+    "since": "0.37.0",
+    "flows": {
+      "s1": [
+        {
+          "source": "C-Br",
+          "target": ":1",
+          "targetAtomMap": "1"
+        }
+      ]
+    }
   }
 ]

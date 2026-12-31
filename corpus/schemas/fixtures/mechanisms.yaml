@@ -33,3 +33,11 @@ properties:
         properties:
           source: { type: string }
           target: { type: string }
+          sourceAtomMap:
+            type: string
+            pattern: "^\\d+$"
+            description: The source atom-map number when the endpoint is `:N` (asciichem-ruby#351).
+          targetAtomMap:
+            type: string
+            pattern: "^\\d+$"
+            description: The target atom-map number when the endpoint is `:N` (asciichem-ruby#351).
