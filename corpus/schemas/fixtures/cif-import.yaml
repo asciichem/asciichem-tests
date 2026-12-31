@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://json-schema.org/draft/2020-12/schema
+# CIF (IUCr Crystallographic Information File) ingestion and export
+# cases (crystal interchange, asciichem-ruby#346).
+---
+$id: https://github.com/asciichem/asciichem-tests/v1/fixtures/cif-import
+title: AsciiChem CIF fixture
+type: object
+required: [id, cif, parses]
+additionalProperties: false
+properties:
+  id:
+    type: string
+    pattern: "^[a-z0-9][a-z0-9/-]*$"
+  tags:
+    type: array
+    items: { type: string }
+  since:
+    type: string
+  cif:
+    type: string
+  parses:
+    type: boolean
+  text:
+    type: string
+    description: >-
+      the canonical AsciiChem text the parsed model renders to
+      (required for parseable cases by the runner).
+  writtenCif:
+    type: string
+    description: >-
+      the deterministic export of the parsed model (one block per
+      crystal, data_<name> block with cell tags, space group and the
+      atom_site loop).
+  cifRoundTrip:
+    type: boolean
+    description: >-
+      writing the parsed model and re-importing yields the same
+      canonical text and model.
+  errorIncludes:
+    type: array
+    items: { type: string }
+    description: >-
+      substrings every runtime's rejection message must contain
+      (positioned, actionable errors).

@@ -1,0 +1,190 @@
+[
+  {
+    "id": "cif/nacl",
+    "cif": "# sodium chloride (rock salt)\ndata_NaCl\n_cell_length_a 5.640(2)\n_cell_length_b 5.640(2)\n_cell_length_c 5.640(2)\n_cell_angle_alpha 90\n_cell_angle_beta 90\n_cell_angle_gamma 90\n_symmetry_space_group_name_H-M 'F m -3 m'\nloop_\n_atom_site_label\n_atom_site_type_symbol\n_atom_site_fract_x\n_atom_site_fract_y\n_atom_site_fract_z\nNa1 Na 0.0000 0.0000 0.0000\nCl1 Cl 0.5000 0.5000 0.5000\n",
+    "parses": true,
+    "text": "crystal[NaCl](a=5.64,b=5.64,c=5.64,alpha=90,beta=90,gamma=90,sg=F m -3 m){Na@t(\"Na1\")@f(0,0,0) Cl@t(\"Cl1\")@f(0.5,0.5,0.5)}",
+    "writtenCif": "data_NaCl\n_cell_length_a 5.64\n_cell_length_b 5.64\n_cell_length_c 5.64\n_cell_angle_alpha 90\n_cell_angle_beta 90\n_cell_angle_gamma 90\n_symmetry_space_group_name_H-M 'F m -3 m'\nloop_\n_atom_site_label\n_atom_site_type_symbol\n_atom_site_fract_x\n_atom_site_fract_y\n_atom_site_fract_z\nNa1 Na 0 0 0\nCl1 Cl 0.5 0.5 0.5\n",
+    "cifRoundTrip": true,
+    "tags": [
+      "crystal",
+      "interchange"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "cif/cod-alumina",
+    "cif": "data_Al2O3\n_audit_creation_method 'from COD 1011012'\n_cell_length_a 4.759\n_cell_length_b 4.759\n_cell_length_c 12.993\n_cell_angle_alpha 90\n_cell_angle_beta 90\n_cell_angle_gamma 120\n_space_group_name_H-M_alt 'R -3 c H'\n_space_group_IT_number 167\n_publ_section_title\n;\nCorundum\n#\n;\nloop_\n_symmetry_equiv_pos_as_xyz\n'x, y, z'\n'-y, x-y, z'\nloop_\n_atom_site_label\n_atom_site_type_symbol\n_atom_site_fract_x\n_atom_site_fract_y\n_atom_site_fract_z\n_atom_site_occupancy\n_atom_site_U_iso_or_equiv\nAl1 Al 0.00000 0.00000 0.35216 1.0 0.0052\nO1 O 0.30624 0.00000 0.25000 1.0 0.0061\n",
+    "parses": true,
+    "text": "crystal[Al2O3](a=4.759,b=4.759,c=12.993,alpha=90,beta=90,gamma=120,sg=R -3 c H){Al@t(\"Al1\")@f(0,0,0.35216) O@t(\"O1\")@f(0.30624,0,0.25)}",
+    "writtenCif": "data_Al2O3\n_cell_length_a 4.759\n_cell_length_b 4.759\n_cell_length_c 12.993\n_cell_angle_alpha 90\n_cell_angle_beta 90\n_cell_angle_gamma 120\n_symmetry_space_group_name_H-M 'R -3 c H'\nloop_\n_atom_site_label\n_atom_site_type_symbol\n_atom_site_fract_x\n_atom_site_fract_y\n_atom_site_fract_z\nAl1 Al 0 0 0.35216\nO1 O 0.30624 0 0.25\n",
+    "cifRoundTrip": true,
+    "tags": [
+      "crystal",
+      "interchange",
+      "cod"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "cif/it-number-spacegroup",
+    "cif": "data_x\n_cell_length_a 4\n_space_group_IT_number 225\nloop_\n_atom_site_label\n_atom_site_fract_x\n_atom_site_fract_y\n_atom_site_fract_z\nCu1 0 0 0\n",
+    "parses": true,
+    "text": "crystal[x](a=4,sg=225){Cu@t(\"Cu1\")@f(0,0,0)}",
+    "writtenCif": "data_x\n_cell_length_a 4\n_symmetry_space_group_name_H-M 225\nloop_\n_atom_site_label\n_atom_site_type_symbol\n_atom_site_fract_x\n_atom_site_fract_y\n_atom_site_fract_z\nCu1 Cu 0 0 0\n",
+    "cifRoundTrip": true,
+    "tags": [
+      "crystal",
+      "spacegroup"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "cif/label-element",
+    "cif": "data_x\n_cell_length_a 5\nloop_\n_atom_site_label\n_atom_site_fract_x\n_atom_site_fract_y\n_atom_site_fract_z\nOW1 0.25 0.25 0.25\n",
+    "parses": true,
+    "text": "crystal[x](a=5){O@t(\"OW1\")@f(0.25,0.25,0.25)}",
+    "writtenCif": "data_x\n_cell_length_a 5\nloop_\n_atom_site_label\n_atom_site_type_symbol\n_atom_site_fract_x\n_atom_site_fract_y\n_atom_site_fract_z\nOW1 O 0.25 0.25 0.25\n",
+    "cifRoundTrip": true,
+    "tags": [
+      "crystal",
+      "label"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "cif/multiple-blocks",
+    "cif": "data_A\n_cell_length_a 3\ndata_B\n_cell_length_a 4\n",
+    "parses": true,
+    "text": "crystal[A](a=3) crystal[B](a=4)",
+    "writtenCif": "data_A\n_cell_length_a 3\n\ndata_B\n_cell_length_a 4\n",
+    "cifRoundTrip": true,
+    "tags": [
+      "crystal",
+      "multiple"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "cif/empty-loop",
+    "cif": "data_empty\n_cell_length_a 5\nloop_\n_atom_site_label\n_atom_site_fract_x\n_atom_site_fract_y\n_atom_site_fract_z\n",
+    "parses": true,
+    "text": "crystal[empty](a=5)",
+    "writtenCif": "data_empty\n_cell_length_a 5\n",
+    "cifRoundTrip": true,
+    "tags": [
+      "crystal",
+      "empty"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "cif/reject-no-data-block",
+    "cif": "_cell_length_a 5\n",
+    "parses": false,
+    "errorIncludes": [
+      "outside a data_ block"
+    ],
+    "tags": [
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "cif/reject-empty",
+    "cif": "",
+    "parses": false,
+    "errorIncludes": [
+      "no data_ block"
+    ],
+    "tags": [
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "cif/reject-missing-fract",
+    "cif": "data_x\n_cell_length_a 5\nloop_\n_atom_site_label\n_atom_site_type_symbol\n_atom_site_Cartn_x\n_atom_site_Cartn_y\n_atom_site_Cartn_z\nNa1 Na 0 0 0\n",
+    "parses": false,
+    "errorIncludes": [
+      "_atom_site_fract_x"
+    ],
+    "tags": [
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "cif/reject-invalid-number",
+    "cif": "data_x\n_cell_length_a 5.6.4\n",
+    "parses": false,
+    "errorIncludes": [
+      "invalid number",
+      "line 2"
+    ],
+    "tags": [
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "cif/reject-loop-count",
+    "cif": "data_x\nloop_\n_atom_site_label\n_atom_site_fract_x\n_atom_site_fract_y\n_atom_site_fract_z\nNa1 0 0\n",
+    "parses": false,
+    "errorIncludes": [
+      "do not divide 3 values"
+    ],
+    "tags": [
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "cif/reject-unterminated-quote",
+    "cif": "data_x\n_cell_length_a '5.64\n",
+    "parses": false,
+    "errorIncludes": [
+      "unterminated quoted value"
+    ],
+    "tags": [
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "cif/reject-unterminated-text-field",
+    "cif": "data_x\n_publ_section_title\n;\nopen text\n",
+    "parses": false,
+    "errorIncludes": [
+      "unterminated text field"
+    ],
+    "tags": [
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "cif/reject-bad-symbol",
+    "cif": "data_x\n_cell_length_a 5\nloop_\n_atom_site_type_symbol\n_atom_site_fract_x\n_atom_site_fract_y\n_atom_site_fract_z\n12 0 0 0\n",
+    "parses": false,
+    "errorIncludes": [
+      "cannot derive an element symbol"
+    ],
+    "tags": [
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "cif/reject-save-frame",
+    "cif": "data_x\nsave_frame1\n",
+    "parses": false,
+    "errorIncludes": [
+      "unsupported CIF construct"
+    ],
+    "tags": [
+      "reject"
+    ],
+    "since": "0.36.0"
+  }
+]
