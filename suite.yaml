@@ -36,6 +36,7 @@ suites:
   - linter-expectations
   - cml-roundtrip
   - smiles
+  - structure-interchange
   - cif-import
   - mhchem-import
   - jcamp-import

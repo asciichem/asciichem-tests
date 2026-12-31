@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://json-schema.org/draft/2020-12/schema
+# Structure-interchange breadth cases (asciichem-ruby#348):
+# reaction SMILES, SMARTS, multi-record SDF, and XYZ records. A row
+# carries exactly one source-format key (reactionSmiles, smarts, sdf,
+# or xyz) with the shared parses/roundTrip/errorIncludes contract.
+---
+$id: https://github.com/asciichem/asciichem-tests/v1/fixtures/structure-interchange
+title: AsciiChem structure-interchange fixture
+type: object
+required: [id, parses]
+additionalProperties: false
+properties:
+  id:
+    type: string
+    pattern: "^[a-z0-9][a-z0-9/-]*$"
+  tags:
+    type: array
+    items: { type: string }
+  since:
+    type: string
+  parses:
+    type: boolean
+  reactionSmiles:
+    type: string
+    description: >-
+      Reaction SMILES input (reactants>agents>products) parsed into a
+      forward reaction; agents map to the above-arrow condition.
+  smarts:
+    type: string
+    description: >-
+      SMARTS input: the SMILES-compatible subset parses; query
+      features reject with an explicit ParseError.
+  sdf:
+    type: string
+    description: >-
+      Multi-record SDF input ($$$$-delimited V2000 molblocks).
+  xyz:
+    type: string
+    description: >-
+      XYZ coordinate input (one or more records: atom count, comment
+      line, Element x y z lines).
+  text:
+    type: string
+    description: >-
+      For accepted reactionSmiles and smarts rows: the canonical
+      AsciiChem text the parsed reaction/query renders to.
+  texts:
+    type: array
+    items: { type: string }
+    description: >-
+      For accepted sdf and xyz rows: the canonical AsciiChem text of
+      each parsed record, in record order.
+  writtenReactionSmiles:
+    type: string
+    description: >-
+      The deterministic reaction SMILES writer output for the parsed
+      reaction.
+  writtenSdf:
+    type: string
+    description: >-
+      The deterministic SDF writer output for the parsed records when
+      the writer bytes are pinned.
+  writtenXyz:
+    type: string
+    description: >-
+      The deterministic XYZ writer output for the parsed records.
+  roundTrip:
+    type: boolean
+    description: >-
+      Writing the parsed model and re-parsing yields the same
+      canonical text(s).
+  errorIncludes:
+    type: array
+    items: { type: string }
+    description: >-
+      Substrings every runtime's rejection message must contain.
