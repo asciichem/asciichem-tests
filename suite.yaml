@@ -37,6 +37,8 @@ suites:
   - cml-roundtrip
   - smiles
   - cif-import
+  - jcamp-import
+  - spectrum-svg
   - molfile
   - mathml
   - resolver

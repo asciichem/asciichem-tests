@@ -1,0 +1,220 @@
+[
+  {
+    "id": "jcamp/ir-peak-table",
+    "jcamp": "##TITLE=Ethanol IR\n##JCAMP-DX=4.24\n##DATA TYPE=INFRARED SPECTRUM\n##XUNITS=1/CM\n##YUNITS=TRANSMITTANCE\n##FIRSTX=400\n##LASTX=4000\n##NPOINTS=3\n##PEAK TABLE=(XY..XY)\n400, 10 $$ trailing comment\n1000, 55.5\n4000, 100\n##END=\n",
+    "parses": true,
+    "text": "spectrum[ir](title=Ethanol IR,xunits=1/CM,yunits=TRANSMITTANCE){\n  400: 10\n  1000: 55.5\n  4000: 100\n}",
+    "tags": [
+      "jcamp",
+      "ir",
+      "peak-table"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "jcamp/nmr-xy-points-factors",
+    "jcamp": "##TITLE=Ethanol 1H NMR\n##JCAMP-DX=4.24\n$$ vendor comment\n##DATA TYPE=NMR SPECTRUM\n##ORIGIN=Test Lab\n##OWNER=Public Domain\n##CAS REGISTRY NO=64-17-5\n##XUNITS=PPM\n##YUNITS=ARBITRARY UNITS\n##XFACTOR=1\n##YFACTOR=2\n##$CUSTOM=ignored\n##XYPOINTS=(XY..XY)\n1.2, 1.5\n7.2, 2.5\n##END=\n",
+    "parses": true,
+    "text": "spectrum[nmr](title=Ethanol 1H NMR,xunits=PPM,yunits=ARBITRARY UNITS){\n  1.2: 3\n  7.2: 5\n}",
+    "tags": [
+      "jcamp",
+      "nmr",
+      "xy-points",
+      "factors"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "jcamp/ms-xydata-xpp",
+    "jcamp": "##TITLE=Methane MS\n##JCAMP-DX=4.24\n##DATA TYPE=MASS SPECTRUM\n##XUNITS=M/Z\n##YUNITS=RELATIVE INTENSITY\n##FIRSTX=15\n##LASTX=19\n##NPOINTS=5\n##XFACTOR=1\n##YFACTOR=1\n##XYDATA=(X++(Y..Y))\n15 10 20 30 40\n19 50\n##END=\n",
+    "parses": true,
+    "text": "spectrum[ms](title=Methane MS,xunits=M/Z,yunits=RELATIVE INTENSITY){\n  15: 10\n  16: 20\n  17: 30\n  18: 40\n  19: 50\n}",
+    "tags": [
+      "jcamp",
+      "ms",
+      "xydata",
+      "xpp"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "jcamp/raman-xydata-pairs",
+    "jcamp": "##DATA TYPE=RAMAN SPECTRUM\n##XYDATA=(XY..XY)\n100, 1 200, 2\n##END=\n",
+    "parses": true,
+    "text": "spectrum[raman]{\n  100: 1\n  200: 2\n}",
+    "tags": [
+      "jcamp",
+      "raman",
+      "xydata"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "jcamp/uv-vis-type",
+    "jcamp": "##DATA TYPE=UV/VIS SPECTRUM\n##XYPOINTS=(XY..XY)\n200, 1\n300, 2\n##END=\n",
+    "parses": true,
+    "text": "spectrum[uv-vis]{\n  200: 1\n  300: 2\n}",
+    "tags": [
+      "jcamp",
+      "uv-vis",
+      "xy-points"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "jcamp/reject-malformed-record",
+    "jcamp": "##DATA TYPE=INFRARED SPECTRUM\n##TITLE\n##END=\n",
+    "parses": false,
+    "errorIncludes": [
+      "malformed JCAMP-DX record at line 2"
+    ],
+    "tags": [
+      "jcamp",
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "jcamp/reject-unsupported-record",
+    "jcamp": "##DATA TYPE=INFRARED SPECTRUM\n##FOO=bar\n##END=\n",
+    "parses": false,
+    "errorIncludes": [
+      "unsupported JCAMP-DX record ##FOO (line 2)"
+    ],
+    "tags": [
+      "jcamp",
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "jcamp/reject-unsupported-data-type",
+    "jcamp": "##DATA TYPE=X-RAY SPECTRUM\n##END=\n",
+    "parses": false,
+    "errorIncludes": [
+      "unsupported JCAMP-DX DATA TYPE \"X-RAY SPECTRUM\" (line 1)"
+    ],
+    "tags": [
+      "jcamp",
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "jcamp/reject-unsupported-data-form",
+    "jcamp": "##DATA TYPE=INFRARED SPECTRUM\n##XYDATA=(X++(Y..Y), DIF)\n15 10\n##END=\n",
+    "parses": false,
+    "errorIncludes": [
+      "unsupported JCAMP-DX data form \"(X++(Y..Y), DIF)\" (line 2)"
+    ],
+    "tags": [
+      "jcamp",
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "jcamp/reject-invalid-number",
+    "jcamp": "##DATA TYPE=INFRARED SPECTRUM\n##PEAK TABLE=(XY..XY)\n400, abc\n##END=\n",
+    "parses": false,
+    "errorIncludes": [
+      "invalid number \"abc\" (line 3)"
+    ],
+    "tags": [
+      "jcamp",
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "jcamp/reject-odd-pair-count",
+    "jcamp": "##DATA TYPE=INFRARED SPECTRUM\n##PEAK TABLE=(XY..XY)\n400, 10, 500\n##END=\n",
+    "parses": false,
+    "errorIncludes": [
+      "even number of values (line 3)"
+    ],
+    "tags": [
+      "jcamp",
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "jcamp/reject-missing-npoints",
+    "jcamp": "##DATA TYPE=INFRARED SPECTRUM\n##XYDATA=(X++(Y..Y))\n15 10\n##END=\n",
+    "parses": false,
+    "errorIncludes": [
+      "needs ##NPOINTS="
+    ],
+    "tags": [
+      "jcamp",
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "jcamp/reject-npoints-mismatch",
+    "jcamp": "##DATA TYPE=MASS SPECTRUM\n##FIRSTX=15\n##LASTX=16\n##NPOINTS=3\n##XYDATA=(X++(Y..Y))\n15 10 20\n##END=\n",
+    "parses": false,
+    "errorIncludes": [
+      "##NPOINTS=3 but data holds 2 points"
+    ],
+    "tags": [
+      "jcamp",
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "jcamp/reject-missing-data-type",
+    "jcamp": "##END=\n",
+    "parses": false,
+    "errorIncludes": [
+      "missing ##DATA TYPE="
+    ],
+    "tags": [
+      "jcamp",
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "jcamp/reject-missing-data",
+    "jcamp": "##DATA TYPE=INFRARED SPECTRUM\n##END=\n",
+    "parses": false,
+    "errorIncludes": [
+      "has no data record"
+    ],
+    "tags": [
+      "jcamp",
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "jcamp/reject-truncated",
+    "jcamp": "##DATA TYPE=INFRARED SPECTRUM\n",
+    "parses": false,
+    "errorIncludes": [
+      "missing ##END= record (truncated file)"
+    ],
+    "tags": [
+      "jcamp",
+      "reject"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "jcamp/reject-duplicate-data",
+    "jcamp": "##DATA TYPE=INFRARED SPECTRUM\n##PEAK TABLE=(XY..XY)\n400, 10\n##XYDATA=(XY..XY)\n500, 20\n##END=\n",
+    "parses": false,
+    "errorIncludes": [
+      "duplicate JCAMP-DX data record"
+    ],
+    "tags": [
+      "jcamp",
+      "reject"
+    ],
+    "since": "0.36.0"
+  }
+]
