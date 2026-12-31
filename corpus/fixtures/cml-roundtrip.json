@@ -612,5 +612,49 @@
     "parses": true,
     "cmlRoundTrip": true,
     "since": "0.26.0"
+  },
+  {
+    "id": "cml/electron/negative",
+    "input": "e^-",
+    "parses": true,
+    "cmlRoundTrip": true,
+    "tags": [
+      "cml",
+      "round-trip"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "cml/electron/coefficient",
+    "input": "2e^-",
+    "parses": true,
+    "cmlRoundTrip": true,
+    "tags": [
+      "cml",
+      "round-trip"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "cml/half-reaction/iron",
+    "input": "Fe^3+ + e^- -> Fe^2+",
+    "parses": true,
+    "cmlRoundTrip": true,
+    "tags": [
+      "cml",
+      "round-trip"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "cml/cell/daniell",
+    "input": "Zn(s) | Zn^2+(aq) || Cu^2+(aq) | Cu(s)",
+    "parses": true,
+    "cmlRoundTrip": true,
+    "tags": [
+      "cml",
+      "round-trip"
+    ],
+    "since": "0.37.0"
   }
 ]
