@@ -3,16 +3,32 @@
     "id": "lint/unbalanced-reaction",
     "input": "H_2 + O_2 -> H_2O",
     "parses": true,
-    "lint": [{ "severity": "error", "messageIncludes": "not balanced" }],
-    "tags": ["lint", "balance"],
+    "lint": [
+      {
+        "severity": "error",
+        "messageIncludes": "not balanced"
+      }
+    ],
+    "tags": [
+      "lint",
+      "balance"
+    ],
     "since": "0.2.0"
   },
   {
     "id": "lint/isotope-below-atomic-number",
     "input": "^5C",
     "parses": true,
-    "lint": [{ "severity": "error", "messageIncludes": "Isotope mass 5" }],
-    "tags": ["lint", "isotope"],
+    "lint": [
+      {
+        "severity": "error",
+        "messageIncludes": "Isotope mass 5"
+      }
+    ],
+    "tags": [
+      "lint",
+      "isotope"
+    ],
     "since": "0.2.0"
   },
   {
@@ -20,18 +36,35 @@
     "input": "Hx_2O",
     "parses": true,
     "lint": [
-      { "severity": "warning", "messageIncludes": "Unknown element" },
-      { "severity": "info", "messageIncludes": "not in valence table" }
+      {
+        "severity": "warning",
+        "messageIncludes": "Unknown element"
+      },
+      {
+        "severity": "info",
+        "messageIncludes": "not in valence table"
+      }
     ],
-    "tags": ["lint", "element"],
+    "tags": [
+      "lint",
+      "element"
+    ],
     "since": "0.2.0"
   },
   {
     "id": "lint/identifier-bad-cas-check-digit",
     "input": "C @cas(\"74-82-9\")",
     "parses": true,
-    "lint": [{ "severity": "error", "messageIncludes": "check digit 9" }],
-    "tags": ["lint", "identifier"],
+    "lint": [
+      {
+        "severity": "error",
+        "messageIncludes": "check digit 9"
+      }
+    ],
+    "tags": [
+      "lint",
+      "identifier"
+    ],
     "since": "0.2.0"
   },
   {
@@ -40,10 +73,20 @@
     "parses": true,
     "engine": "none",
     "lint": [
-      { "severity": "error", "messageIncludes": "does not match molecule" },
-      { "severity": "warning", "messageIncludes": "no InChI engine configured" }
+      {
+        "severity": "error",
+        "messageIncludes": "does not match molecule"
+      },
+      {
+        "severity": "warning",
+        "messageIncludes": "no InChI engine configured"
+      }
     ],
-    "tags": ["lint", "identifier", "consistency"],
+    "tags": [
+      "lint",
+      "identifier",
+      "consistency"
+    ],
     "since": "0.2.0"
   },
   {
@@ -51,7 +94,10 @@
     "input": "H_2O",
     "parses": true,
     "lint": [],
-    "tags": ["lint", "clean"],
+    "tags": [
+      "lint",
+      "clean"
+    ],
     "since": "0.2.0"
   },
   {
@@ -59,7 +105,10 @@
     "input": "Ca(OH)_2 + 2HCl -> CaCl_2 + 2H_2O",
     "parses": true,
     "lint": [],
-    "tags": ["lint", "balance"],
+    "tags": [
+      "lint",
+      "balance"
+    ],
     "since": "0.11.0"
   },
   {
@@ -67,7 +116,10 @@
     "input": "Ca(OH)_2",
     "parses": true,
     "lint": [],
-    "tags": ["lint", "bracket"],
+    "tags": [
+      "lint",
+      "bracket"
+    ],
     "since": "0.11.0"
   },
   {
@@ -75,7 +127,10 @@
     "input": "Ca^2+ + 2Cl^- -> CaCl_2",
     "parses": true,
     "lint": [],
-    "tags": ["lint", "charge"],
+    "tags": [
+      "lint",
+      "charge"
+    ],
     "since": "0.11.0"
   },
   {
@@ -83,9 +138,16 @@
     "input": "H^+ + OH^- -> H_2O^+",
     "parses": true,
     "lint": [
-      { "severity": "error", "messageIncludes": "reactants 0 vs products +1", "node": "Reaction" }
+      {
+        "severity": "error",
+        "messageIncludes": "reactants 0 vs products +1",
+        "node": "Reaction"
+      }
     ],
-    "tags": ["lint", "charge"],
+    "tags": [
+      "lint",
+      "charge"
+    ],
     "since": "0.11.0"
   },
   {
@@ -93,9 +155,16 @@
     "input": "Na^+ + Cl^- -> NaCl^-",
     "parses": true,
     "lint": [
-      { "severity": "error", "messageIncludes": "reactants 0 vs products -1", "node": "Reaction" }
+      {
+        "severity": "error",
+        "messageIncludes": "reactants 0 vs products -1",
+        "node": "Reaction"
+      }
     ],
-    "tags": ["lint", "charge"],
+    "tags": [
+      "lint",
+      "charge"
+    ],
     "since": "0.11.0"
   },
   {
@@ -103,9 +172,16 @@
     "input": "Ca^2+ + Cl^- -> CaCl",
     "parses": true,
     "lint": [
-      { "severity": "error", "messageIncludes": "reactants +1 vs products 0", "node": "Reaction" }
+      {
+        "severity": "error",
+        "messageIncludes": "reactants +1 vs products 0",
+        "node": "Reaction"
+      }
     ],
-    "tags": ["lint", "charge"],
+    "tags": [
+      "lint",
+      "charge"
+    ],
     "since": "0.11.0"
   },
   {
@@ -113,10 +189,21 @@
     "input": "Cy-H",
     "parses": true,
     "lint": [
-      { "severity": "warning", "messageIncludes": "Unknown element", "node": "Atom(Cy)" },
-      { "severity": "info", "messageIncludes": "not in valence table", "node": "Atom(Cy)" }
+      {
+        "severity": "warning",
+        "messageIncludes": "Unknown element",
+        "node": "Atom(Cy)"
+      },
+      {
+        "severity": "info",
+        "messageIncludes": "not in valence table",
+        "node": "Atom(Cy)"
+      }
     ],
-    "tags": ["lint", "element"],
+    "tags": [
+      "lint",
+      "element"
+    ],
     "since": "0.11.0"
   },
   {
@@ -124,7 +211,10 @@
     "input": "^2H",
     "parses": true,
     "lint": [],
-    "tags": ["lint", "isotope"],
+    "tags": [
+      "lint",
+      "isotope"
+    ],
     "since": "0.11.0"
   },
   {
@@ -132,9 +222,16 @@
     "input": "C-C-C1",
     "parses": true,
     "lint": [
-      { "severity": "error", "messageIncludes": "unmatched ring closure", "node": "Atom(C)" }
+      {
+        "severity": "error",
+        "messageIncludes": "unmatched ring closure",
+        "node": "Atom(C)"
+      }
     ],
-    "tags": ["lint", "ring"],
+    "tags": [
+      "lint",
+      "ring"
+    ],
     "since": "0.11.0"
   },
   {
@@ -142,7 +239,10 @@
     "input": "C1-C-C-C-C-C1",
     "parses": true,
     "lint": [],
-    "tags": ["lint", "ring"],
+    "tags": [
+      "lint",
+      "ring"
+    ],
     "since": "0.11.0"
   },
   {
@@ -150,12 +250,32 @@
     "input": "Xx-2Yy",
     "parses": true,
     "lint": [
-      { "severity": "warning", "messageIncludes": "Unknown element", "node": "Atom(Xx)" },
-      { "severity": "warning", "messageIncludes": "Unknown element", "node": "Atom(Yy)" },
-      { "severity": "info", "messageIncludes": "not in valence table", "node": "Atom(Xx)" },
-      { "severity": "info", "messageIncludes": "not in valence table", "node": "Atom(Yy)" }
+      {
+        "severity": "warning",
+        "messageIncludes": "Unknown element",
+        "node": "Atom(Xx)"
+      },
+      {
+        "severity": "warning",
+        "messageIncludes": "Unknown element",
+        "node": "Atom(Yy)"
+      },
+      {
+        "severity": "info",
+        "messageIncludes": "not in valence table",
+        "node": "Atom(Xx)"
+      },
+      {
+        "severity": "info",
+        "messageIncludes": "not in valence table",
+        "node": "Atom(Yy)"
+      }
     ],
-    "tags": ["lint", "valence", "element"],
+    "tags": [
+      "lint",
+      "valence",
+      "element"
+    ],
     "since": "0.11.0"
   },
   {
@@ -163,7 +283,10 @@
     "input": "H-C=C-H",
     "parses": true,
     "lint": [],
-    "tags": ["lint", "valence"],
+    "tags": [
+      "lint",
+      "valence"
+    ],
     "since": "0.11.0"
   },
   {
@@ -171,9 +294,16 @@
     "input": "H_2O @cas(\"50782\")",
     "parses": true,
     "lint": [
-      { "severity": "error", "messageIncludes": "not in DDDDDDD-DD-D form" }
+      {
+        "severity": "error",
+        "messageIncludes": "not in DDDDDDD-DD-D form"
+      }
     ],
-    "tags": ["lint", "identifier", "format"],
+    "tags": [
+      "lint",
+      "identifier",
+      "format"
+    ],
     "since": "0.11.0"
   },
   {
@@ -181,9 +311,16 @@
     "input": "C @smiles(\"C(C\")",
     "parses": true,
     "lint": [
-      { "severity": "error", "messageIncludes": "parentheses are not balanced" }
+      {
+        "severity": "error",
+        "messageIncludes": "parentheses are not balanced"
+      }
     ],
-    "tags": ["lint", "identifier", "format"],
+    "tags": [
+      "lint",
+      "identifier",
+      "format"
+    ],
     "since": "0.11.0"
   },
   {
@@ -191,7 +328,11 @@
     "input": "C @chebi(\"CHEBI:16183\")",
     "parses": true,
     "lint": [],
-    "tags": ["lint", "identifier", "format"],
+    "tags": [
+      "lint",
+      "identifier",
+      "format"
+    ],
     "since": "0.11.0"
   },
   {
@@ -199,9 +340,16 @@
     "input": "H_2O @smiles(\"CCO\")",
     "parses": true,
     "lint": [
-      { "severity": "warning", "messageIncludes": "unexpected [\"C\"]" }
+      {
+        "severity": "warning",
+        "messageIncludes": "unexpected [\"C\"]"
+      }
     ],
-    "tags": ["lint", "identifier", "consistency"],
+    "tags": [
+      "lint",
+      "identifier",
+      "consistency"
+    ],
     "since": "0.11.0"
   },
   {
@@ -209,9 +357,16 @@
     "input": "C_2H_6O @smiles(\"CC\")",
     "parses": true,
     "lint": [
-      { "severity": "warning", "messageIncludes": "missing [\"O\"]" }
+      {
+        "severity": "warning",
+        "messageIncludes": "missing [\"O\"]"
+      }
     ],
-    "tags": ["lint", "identifier", "consistency"],
+    "tags": [
+      "lint",
+      "identifier",
+      "consistency"
+    ],
     "since": "0.11.0"
   },
   {
@@ -219,7 +374,11 @@
     "input": "C_2H_6O @smiles(\"CCO\")",
     "parses": true,
     "lint": [],
-    "tags": ["lint", "identifier", "consistency"],
+    "tags": [
+      "lint",
+      "identifier",
+      "consistency"
+    ],
     "since": "0.11.0"
   },
   {
@@ -227,7 +386,11 @@
     "input": "C_9H_8O_4 @smiles(\"CC(=O)Oc1ccccc1C(=O)O\")",
     "parses": true,
     "lint": [],
-    "tags": ["lint", "identifier", "consistency"],
+    "tags": [
+      "lint",
+      "identifier",
+      "consistency"
+    ],
     "since": "0.11.0"
   },
   {
@@ -236,9 +399,16 @@
     "parses": true,
     "engine": "none",
     "lint": [
-      { "severity": "warning", "messageIncludes": "no InChI engine configured" }
+      {
+        "severity": "warning",
+        "messageIncludes": "no InChI engine configured"
+      }
     ],
-    "tags": ["lint", "identity", "cross-check"],
+    "tags": [
+      "lint",
+      "identity",
+      "cross-check"
+    ],
     "since": "0.11.0"
   },
   {
@@ -247,10 +417,21 @@
     "parses": true,
     "engine": "none",
     "lint": [
-      { "severity": "error", "messageIncludes": "must start with" },
-      { "severity": "warning", "messageIncludes": "no InChI engine configured" }
+      {
+        "severity": "error",
+        "messageIncludes": "must start with"
+      },
+      {
+        "severity": "warning",
+        "messageIncludes": "no InChI engine configured"
+      }
     ],
-    "tags": ["lint", "identifier", "format", "identity"],
+    "tags": [
+      "lint",
+      "identifier",
+      "format",
+      "identity"
+    ],
     "since": "0.11.0"
   },
   {
@@ -259,7 +440,11 @@
     "parses": true,
     "engine": "inchi",
     "lint": [],
-    "tags": ["lint", "identity", "cross-check"],
+    "tags": [
+      "lint",
+      "identity",
+      "cross-check"
+    ],
     "since": "0.11.0"
   },
   {
@@ -268,10 +453,21 @@
     "parses": true,
     "engine": "inchi",
     "lint": [
-      { "severity": "error", "messageIncludes": "does not match molecule" },
-      { "severity": "error", "messageIncludes": "does not match the drawn structure" }
+      {
+        "severity": "error",
+        "messageIncludes": "does not match molecule"
+      },
+      {
+        "severity": "error",
+        "messageIncludes": "does not match the drawn structure"
+      }
     ],
-    "tags": ["lint", "identity", "cross-check", "consistency"],
+    "tags": [
+      "lint",
+      "identity",
+      "cross-check",
+      "consistency"
+    ],
     "since": "0.11.0"
   },
   {
@@ -280,10 +476,21 @@
     "parses": true,
     "engine": "inchi",
     "lint": [
-      { "severity": "error", "messageIncludes": "does not match molecule" },
-      { "severity": "warning", "messageIncludes": "cannot derive InChI" }
+      {
+        "severity": "error",
+        "messageIncludes": "does not match molecule"
+      },
+      {
+        "severity": "warning",
+        "messageIncludes": "cannot derive InChI"
+      }
     ],
-    "tags": ["lint", "identity", "cross-check", "consistency"],
+    "tags": [
+      "lint",
+      "identity",
+      "cross-check",
+      "consistency"
+    ],
     "since": "0.11.0"
   },
   {
@@ -291,7 +498,11 @@
     "input": "Fe^3+ + e^- -> Fe^2+",
     "parses": true,
     "lint": [],
-    "tags": ["lint", "electron", "charge"],
+    "tags": [
+      "lint",
+      "electron",
+      "charge"
+    ],
     "since": "0.37.0"
   },
   {
@@ -299,15 +510,28 @@
     "input": "Cu^2+ + 2e^- -> Cu(s)",
     "parses": true,
     "lint": [],
-    "tags": ["lint", "electron", "charge"],
+    "tags": [
+      "lint",
+      "electron",
+      "charge"
+    ],
     "since": "0.37.0"
   },
   {
     "id": "lint/half-reaction-charge-unbalanced",
     "input": "Cu^2+ + e^- -> Cu(s)",
     "parses": true,
-    "lint": [{ "severity": "error", "messageIncludes": "charge is not balanced" }],
-    "tags": ["lint", "electron", "charge"],
+    "lint": [
+      {
+        "severity": "error",
+        "messageIncludes": "charge is not balanced"
+      }
+    ],
+    "tags": [
+      "lint",
+      "electron",
+      "charge"
+    ],
     "since": "0.37.0"
   },
   {
@@ -315,7 +539,10 @@
     "input": "Zn(s) + Cu^2+ -> Zn^2+ + Cu(s)",
     "parses": true,
     "lint": [],
-    "tags": ["lint", "charge"],
+    "tags": [
+      "lint",
+      "charge"
+    ],
     "since": "0.37.0"
   },
   {
@@ -323,56 +550,198 @@
     "input": "mechanism{\n  s1: C@map(1)-Br@map(2) + O@map(3) -> C@map(1)-O@map(3) + Br@map(2) | flow: :2 > :3\n}",
     "parses": true,
     "lint": [],
-    "tags": ["lint", "mechanism", "flow"],
+    "tags": [
+      "lint",
+      "mechanism",
+      "flow"
+    ],
     "since": "0.37.0"
   },
   {
     "id": "lint/mapped-flow-source-not-broken",
     "input": "mechanism{\n  s1: C@map(1)-Br@map(2) + O@map(3) -> C@map(1)-O@map(3) + Br@map(2) | flow: :1 > :3\n}",
     "parses": true,
-    "lint": [{ "severity": "error", "messageIncludes": "flow-source-not-broken" }],
-    "tags": ["lint", "mechanism", "flow"],
+    "lint": [
+      {
+        "severity": "error",
+        "messageIncludes": "flow-source-not-broken"
+      }
+    ],
+    "tags": [
+      "lint",
+      "mechanism",
+      "flow"
+    ],
     "since": "0.37.0"
   },
   {
     "id": "lint/mapped-flow-target-not-formed",
     "input": "mechanism{\n  s1: C@map(1)-Br@map(2) + O@map(3) -> C@map(1)-O@map(3) + Br@map(2) | flow: :2 > :1\n}",
     "parses": true,
-    "lint": [{ "severity": "error", "messageIncludes": "flow-target-not-formed" }],
-    "tags": ["lint", "mechanism", "flow"],
+    "lint": [
+      {
+        "severity": "error",
+        "messageIncludes": "flow-target-not-formed"
+      }
+    ],
+    "tags": [
+      "lint",
+      "mechanism",
+      "flow"
+    ],
     "since": "0.37.0"
   },
   {
     "id": "lint/mapped-flow-unmapped-source",
     "input": "mechanism{\n  s1: C@map(1)-Br@map(2) + O@map(3) -> C@map(1)-O@map(3) + Br@map(2) | flow: :9 > :3\n}",
     "parses": true,
-    "lint": [{ "severity": "error", "messageIncludes": "unmapped-flow" }],
-    "tags": ["lint", "mechanism", "flow"],
+    "lint": [
+      {
+        "severity": "error",
+        "messageIncludes": "unmapped-flow"
+      }
+    ],
+    "tags": [
+      "lint",
+      "mechanism",
+      "flow"
+    ],
     "since": "0.37.0"
   },
   {
     "id": "lint/mapped-flow-unmapped-target",
     "input": "mechanism{\n  s1: C@map(1)-Br@map(2) + O@map(3) -> C@map(1)-O@map(3) + Br@map(2) | flow: :2 > :9\n}",
     "parses": true,
-    "lint": [{ "severity": "error", "messageIncludes": "unmapped-flow" }],
-    "tags": ["lint", "mechanism", "flow"],
+    "lint": [
+      {
+        "severity": "error",
+        "messageIncludes": "unmapped-flow"
+      }
+    ],
+    "tags": [
+      "lint",
+      "mechanism",
+      "flow"
+    ],
     "since": "0.37.0"
   },
   {
     "id": "lint/mapped-flow-plain-endpoint",
     "input": "mechanism{\n  s1: C-Br -> C + Br | flow: C-Br > C\n}",
     "parses": true,
-    "lint": [{ "severity": "warning", "messageIncludes": "unmapped-flow" }],
-    "tags": ["lint", "mechanism", "flow"],
+    "lint": [
+      {
+        "severity": "warning",
+        "messageIncludes": "unmapped-flow"
+      }
+    ],
+    "tags": [
+      "lint",
+      "mechanism",
+      "flow"
+    ],
     "since": "0.37.0"
   },
   {
     "id": "lint/mapped-flow-plain-and-failed-mapped",
     "input": "mechanism{\n  s1: C@map(1)-Br@map(2) + O@map(3) -> C@map(1)-O@map(3) + Br@map(2) | flow: C-Br > :1\n}",
     "parses": true,
-    "lint": [{ "severity": "error", "messageIncludes": "flow-target-not-formed" },
-               { "severity": "warning", "messageIncludes": "unmapped-flow" }],
-    "tags": ["lint", "mechanism", "flow"],
+    "lint": [
+      {
+        "severity": "error",
+        "messageIncludes": "flow-target-not-formed"
+      },
+      {
+        "severity": "warning",
+        "messageIncludes": "unmapped-flow"
+      }
+    ],
+    "tags": [
+      "lint",
+      "mechanism",
+      "flow"
+    ],
     "since": "0.37.0"
+  },
+  {
+    "id": "lint/polymer-clean",
+    "input": "polymer[PE](n=1000){CH_2-CH_2}",
+    "parses": true,
+    "lint": [],
+    "tags": [
+      "lint",
+      "biologic"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "lint/polymer-missing-n",
+    "input": "polymer[PE]{CH_2-CH_2}",
+    "parses": true,
+    "lint": [
+      {
+        "severity": "error",
+        "messageIncludes": "needs a degree of polymerization"
+      }
+    ],
+    "tags": [
+      "lint",
+      "biologic"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "lint/polymer-invalid-n",
+    "input": "polymer[PE](n=0){CH_2-CH_2}",
+    "parses": true,
+    "lint": [
+      {
+        "severity": "error",
+        "messageIncludes": "invalid degree of polymerization"
+      }
+    ],
+    "tags": [
+      "lint",
+      "biologic"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "lint/polymer-invalid-block-count",
+    "input": "polymer[PS](n=2){block[PS](n=x){CH_2-CH_2}}",
+    "parses": true,
+    "lint": [
+      {
+        "severity": "error",
+        "messageIncludes": "invalid block count"
+      }
+    ],
+    "tags": [
+      "lint",
+      "biologic"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "lint/peptide-clean",
+    "input": "peptide(direction=N->C){Ala-Gly}",
+    "parses": true,
+    "lint": [],
+    "tags": [
+      "lint",
+      "biologic"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "lint/nucleic-clean",
+    "input": "nucleic[DNA](direction=5->3){A-G-C-T}",
+    "parses": true,
+    "lint": [],
+    "tags": [
+      "lint",
+      "biologic"
+    ],
+    "since": "0.39.0"
   }
 ]

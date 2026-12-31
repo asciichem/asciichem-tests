@@ -693,5 +693,53 @@
       "atom-map"
     ],
     "since": "0.37.0"
+  },
+  {
+    "id": "cml/polymer-repeat-unit",
+    "input": "polymer[PE](n=1000,head=H,tail=H){CH_2-CH_2}",
+    "parses": true,
+    "cmlRoundTrip": true,
+    "tags": [
+      "cml",
+      "round-trip",
+      "polymer"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "cml/polymer-block-copolymer",
+    "input": "polymer[PS-b-PMMA](n=2){block[PS](n=100){CH_2-CH(C_6H_5)} . block[PMMA](n=200){CH_2-C(CH_3)(CO_2CH_3)}}",
+    "parses": true,
+    "cmlRoundTrip": true,
+    "tags": [
+      "cml",
+      "round-trip",
+      "polymer"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "cml/peptide-sequence",
+    "input": "peptide[glucagon](direction=N->C,N=H,C=OH){His-Ser-Gln-Gly}",
+    "parses": true,
+    "cmlRoundTrip": true,
+    "tags": [
+      "cml",
+      "round-trip",
+      "peptide"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "cml/nucleic-acid-sequence",
+    "input": "nucleic[RNA](direction=5->3,N=OH,C=OH){A-U-G-C}",
+    "parses": true,
+    "cmlRoundTrip": true,
+    "tags": [
+      "cml",
+      "round-trip",
+      "nucleic-acid"
+    ],
+    "since": "0.39.0"
   }
 ]

@@ -47,6 +47,9 @@ suites:
   - citation
   - omml
   - jats
+  - polymers
+  - peptides
+  - nucleic-acids
   - cli
   - rinchi
 levels:
@@ -62,6 +65,9 @@ levels:
   citation: byte-identical dataset bibitem goldens
   omml: byte-identical OMML goldens (math-engine gated)
   jats: byte-identical or structural JATS inline-output expectations
+  polymers: polymer and block-copolymer syntax round-trips and rejections
+  peptides: peptide sequence syntax round-trips and rejections
+  nucleic-acids: nucleic-acid sequence syntax round-trips and rejections
   cli: invocation -> stdout -> exit-code contract for the offline
     command set
   rinchi: reaction identity derives and decodes byte-identically (the
