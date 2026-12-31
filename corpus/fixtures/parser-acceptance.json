@@ -71,5 +71,18 @@
   { "id": "mechanism/empty-step-label", "input": "mechanism{: A -> B}", "parses": true, "roundTrip": false, "tags": ["mechanism"], "since": "0.35.0", "text": "mechanism{\n  : A -> B\n}" },
   { "id": "reject/mechanism-interior-empty-clause", "input": "mechanism{step1: A | |}", "parses": false, "tags": ["reject", "mechanism"], "since": "0.35.0" },
   { "id": "reject/spectrum-peak-without-separator", "input": "spectrum[nmr]{1.2}", "parses": false, "tags": ["reject", "spectrum"], "since": "0.35.0" },
-  { "id": "reject/calculation-property-without-separator", "input": "calc(b3lyp){energy}", "parses": false, "tags": ["reject", "calculation"], "since": "0.35.0" }
+  { "id": "reject/calculation-property-without-separator", "input": "calc(b3lyp){energy}", "parses": false, "tags": ["reject", "calculation"], "since": "0.35.0" },
+  { "id": "electron/negative", "input": "e^-", "parses": true, "roundTrip": true, "tags": ["electron", "atom"], "since": "0.37.0" },
+  { "id": "electron/positive", "input": "e^+", "parses": true, "roundTrip": true, "tags": ["electron", "atom"], "since": "0.37.0" },
+  { "id": "electron/coefficient", "input": "2e^-", "parses": true, "roundTrip": true, "tags": ["electron", "coefficient"], "since": "0.37.0" },
+  { "id": "half-reaction/iron", "input": "Fe^3+ + e^- -> Fe^2+", "parses": true, "roundTrip": true, "tags": ["electron", "reaction"], "since": "0.37.0" },
+  { "id": "half-reaction/copper", "input": "Cu^2+ + 2e^- -> Cu(s)", "parses": true, "roundTrip": true, "tags": ["electron", "reaction", "coefficient"], "since": "0.37.0" },
+  { "id": "cell/daniell", "input": "Zn(s) | Zn^2+(aq) || Cu^2+(aq) | Cu(s)", "parses": true, "roundTrip": true, "tags": ["cell", "electrochemistry"], "since": "0.37.0" },
+  { "id": "cell/compact-whitespace", "input": "Zn(s)|Zn^2+(aq)||Cu^2+(aq)|Cu(s)", "parses": true, "roundTrip": false, "text": "Zn(s) | Zn^2+(aq) || Cu^2+(aq) | Cu(s)", "tags": ["cell", "electrochemistry", "canonicalization"], "since": "0.37.0" },
+  { "id": "reject/electron/bare-letter", "input": "e", "parses": false, "tags": ["reject", "electron"], "since": "0.37.0" },
+  { "id": "reject/electron/bad-charge", "input": "e^2-", "parses": false, "tags": ["reject", "electron"], "since": "0.37.0" },
+  { "id": "reject/electron/systematic-element-name", "input": "Uue", "parses": false, "tags": ["reject", "electron", "atom"], "since": "0.37.0" },
+  { "id": "reject/cell/no-salt-bridge", "input": "Zn(s) | Zn^2+(aq)", "parses": false, "tags": ["reject", "cell"], "since": "0.37.0" },
+  { "id": "reject/cell/bare-salt-bridge", "input": "||", "parses": false, "tags": ["reject", "cell"], "since": "0.37.0" },
+  { "id": "reject/cell/dangling-salt-bridge", "input": "Zn(s) || Cu(s) ||", "parses": false, "tags": ["reject", "cell"], "since": "0.37.0" }
 ]
