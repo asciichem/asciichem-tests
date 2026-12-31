@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://json-schema.org/draft/2020-12/schema
+# Spectrum stick-plot SVG goldens (asciichem-ruby#347): the reference
+# render of a spectrum[...] input through the SVG formatter's
+# node-type dispatch.
+---
+$id: https://github.com/asciichem/asciichem-tests/v1/fixtures/spectrum-svg
+title: AsciiChem spectrum SVG fixture
+type: object
+required: [id, input, spectrumSvg]
+additionalProperties: false
+properties:
+  id:
+    type: string
+    pattern: "^[a-z0-9][a-z0-9/-]*$"
+  tags:
+    type: array
+    items: { type: string }
+  since:
+    type: string
+  input:
+    type: string
+    description: the AsciiChem spectrum[...] source text.
+  parses:
+    type: boolean
+  spectrumSvg:
+    type: string
+    description: the reference stick-plot SVG document (byte-exact).
