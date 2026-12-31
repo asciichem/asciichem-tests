@@ -758,5 +758,49 @@
       "render-golden"
     ],
     "since": "0.28.0"
+  },
+  {
+    "id": "html/electron/negative",
+    "input": "e^-",
+    "parses": true,
+    "roundTrip": true,
+    "html": "<span class=\"asciichem\">e<sup>-</sup></span>",
+    "tags": [
+      "render-golden"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "html/electron/coefficient",
+    "input": "2e^-",
+    "parses": true,
+    "roundTrip": true,
+    "html": "<span class=\"asciichem\">2e<sup>-</sup></span>",
+    "tags": [
+      "render-golden"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "html/half-reaction/iron",
+    "input": "Fe^3+ + e^- -> Fe^2+",
+    "parses": true,
+    "roundTrip": true,
+    "html": "<span class=\"asciichem\">Fe<sup>3+</sup> + e<sup>-</sup> → Fe<sup>2+</sup></span>",
+    "tags": [
+      "render-golden"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "html/cell/daniell",
+    "input": "Zn(s) | Zn^2+(aq) || Cu^2+(aq) | Cu(s)",
+    "parses": true,
+    "roundTrip": true,
+    "html": "<span class=\"asciichem\">Zn(s) | Zn<sup>2+</sup>(aq) || Cu<sup>2+</sup>(aq) | Cu(s)</span>",
+    "tags": [
+      "render-golden"
+    ],
+    "since": "0.37.0"
   }
 ]

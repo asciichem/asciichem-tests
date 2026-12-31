@@ -1016,5 +1016,49 @@
       "render-golden"
     ],
     "since": "0.28.0"
+  },
+  {
+    "id": "mathml/electron/negative",
+    "input": "e^-",
+    "parses": true,
+    "roundTrip": true,
+    "mathml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\">\n  <mrow>\n    <mrow>\n      <msup>\n        <mi mathvariant=\"normal\">e</mi>\n        <mrow>\n          <mo>-</mo>\n        </mrow>\n      </msup>\n    </mrow>\n  </mrow>\n</math>\n",
+    "tags": [
+      "render-golden"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "mathml/electron/coefficient",
+    "input": "2e^-",
+    "parses": true,
+    "roundTrip": true,
+    "mathml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\">\n  <mrow>\n    <mrow>\n      <mn>2</mn>\n      <msup>\n        <mi mathvariant=\"normal\">e</mi>\n        <mrow>\n          <mo>-</mo>\n        </mrow>\n      </msup>\n    </mrow>\n  </mrow>\n</math>\n",
+    "tags": [
+      "render-golden"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "mathml/half-reaction/iron",
+    "input": "Fe^3+ + e^- -> Fe^2+",
+    "parses": true,
+    "roundTrip": true,
+    "mathml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\">\n  <mrow>\n    <mrow>\n      <mrow>\n        <msup>\n          <mi mathvariant=\"normal\">Fe</mi>\n          <mrow>\n            <mn>3</mn>\n            <mo>+</mo>\n          </mrow>\n        </msup>\n      </mrow>\n      <mo>+</mo>\n      <mrow>\n        <msup>\n          <mi mathvariant=\"normal\">e</mi>\n          <mrow>\n            <mo>-</mo>\n          </mrow>\n        </msup>\n      </mrow>\n      <mo>→</mo>\n      <mrow>\n        <msup>\n          <mi mathvariant=\"normal\">Fe</mi>\n          <mrow>\n            <mn>2</mn>\n            <mo>+</mo>\n          </mrow>\n        </msup>\n      </mrow>\n    </mrow>\n  </mrow>\n</math>\n",
+    "tags": [
+      "render-golden"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "mathml/cell/daniell",
+    "input": "Zn(s) | Zn^2+(aq) || Cu^2+(aq) | Cu(s)",
+    "parses": true,
+    "roundTrip": true,
+    "mathml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\">\n  <mrow>\n    <mrow>\n      <mrow>\n        <mrow>\n          <mi mathvariant=\"normal\">Zn</mi>\n          <mtext>(s)</mtext>\n        </mrow>\n        <mo>|</mo>\n        <mrow>\n          <msup>\n            <mi mathvariant=\"normal\">Zn</mi>\n            <mrow>\n              <mn>2</mn>\n              <mo>+</mo>\n            </mrow>\n          </msup>\n          <mtext>(aq)</mtext>\n        </mrow>\n      </mrow>\n      <mo>||</mo>\n      <mrow>\n        <mrow>\n          <msup>\n            <mi mathvariant=\"normal\">Cu</mi>\n            <mrow>\n              <mn>2</mn>\n              <mo>+</mo>\n            </mrow>\n          </msup>\n          <mtext>(aq)</mtext>\n        </mrow>\n        <mo>|</mo>\n        <mrow>\n          <mi mathvariant=\"normal\">Cu</mi>\n          <mtext>(s)</mtext>\n        </mrow>\n      </mrow>\n    </mrow>\n  </mrow>\n</math>\n",
+    "tags": [
+      "render-golden"
+    ],
+    "since": "0.37.0"
   }
 ]

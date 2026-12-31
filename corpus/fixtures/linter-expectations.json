@@ -285,5 +285,37 @@
     ],
     "tags": ["lint", "identity", "cross-check", "consistency"],
     "since": "0.11.0"
+  },
+  {
+    "id": "lint/half-reaction-iron-balanced",
+    "input": "Fe^3+ + e^- -> Fe^2+",
+    "parses": true,
+    "lint": [],
+    "tags": ["lint", "electron", "charge"],
+    "since": "0.37.0"
+  },
+  {
+    "id": "lint/half-reaction-copper-balanced",
+    "input": "Cu^2+ + 2e^- -> Cu(s)",
+    "parses": true,
+    "lint": [],
+    "tags": ["lint", "electron", "charge"],
+    "since": "0.37.0"
+  },
+  {
+    "id": "lint/half-reaction-charge-unbalanced",
+    "input": "Cu^2+ + e^- -> Cu(s)",
+    "parses": true,
+    "lint": [{ "severity": "error", "messageIncludes": "charge is not balanced" }],
+    "tags": ["lint", "electron", "charge"],
+    "since": "0.37.0"
+  },
+  {
+    "id": "lint/redox-reaction-balanced",
+    "input": "Zn(s) + Cu^2+ -> Zn^2+ + Cu(s)",
+    "parses": true,
+    "lint": [],
+    "tags": ["lint", "charge"],
+    "since": "0.37.0"
   }
 ]

@@ -758,5 +758,49 @@
       "render-golden"
     ],
     "since": "0.28.0"
+  },
+  {
+    "id": "latex/electron/negative",
+    "input": "e^-",
+    "parses": true,
+    "roundTrip": true,
+    "latex": "\\ce{e^{-}}",
+    "tags": [
+      "render-golden"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "latex/electron/coefficient",
+    "input": "2e^-",
+    "parses": true,
+    "roundTrip": true,
+    "latex": "\\ce{2e^{-}}",
+    "tags": [
+      "render-golden"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "latex/half-reaction/iron",
+    "input": "Fe^3+ + e^- -> Fe^2+",
+    "parses": true,
+    "roundTrip": true,
+    "latex": "\\ce{Fe^{3+} + e^{-} -> Fe^{2+}}",
+    "tags": [
+      "render-golden"
+    ],
+    "since": "0.37.0"
+  },
+  {
+    "id": "latex/cell/daniell",
+    "input": "Zn(s) | Zn^2+(aq) || Cu^2+(aq) | Cu(s)",
+    "parses": true,
+    "roundTrip": true,
+    "latex": "\\ce{Zn\\text{(s)} | Zn^{2+}\\text{(aq)} || Cu^{2+}\\text{(aq)} | Cu\\text{(s)}}",
+    "tags": [
+      "render-golden"
+    ],
+    "since": "0.37.0"
   }
 ]
