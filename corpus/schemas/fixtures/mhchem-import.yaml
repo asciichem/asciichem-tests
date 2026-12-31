@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://json-schema.org/draft/2020-12/schema
+# mhchem (LaTeX \ce{...} / \pu{...}) ingestion cases (asciichem-ruby#345).
+---
+$id: https://github.com/asciichem/asciichem-tests/v1/fixtures/mhchem-import
+title: AsciiChem mhchem fixture
+type: object
+required: [id, mhchem, parses]
+additionalProperties: false
+properties:
+  id:
+    type: string
+    pattern: "^[a-z0-9][a-z0-9/-]*$"
+  tags:
+    type: array
+    items: { type: string }
+  since:
+    type: string
+  mhchem:
+    type: string
+    description: the LaTeX mhchem source (one or more \ce{} / \pu{} macros).
+  parses:
+    type: boolean
+  text:
+    type: string
+    description: >-
+      the canonical AsciiChem text the imported model renders to
+      (required for parseable cases by the runner).
+  roundTrip:
+    type: boolean
+    description: >-
+      the imported model's LaTeX output re-imports to the same
+      canonical text.
+  errorIncludes:
+    type: array
+    items: { type: string }
+    description: >-
+      substrings every runtime's rejection message must contain
+      (positioned, actionable errors).
