@@ -1,0 +1,101 @@
+[
+  {
+    "id": "polymer/polymer-pe-n-1000-head-h-tail-h-ch-2-ch-2",
+    "input": "polymer[PE](n=1000,head=H,tail=H){CH_2-CH_2}",
+    "parses": true,
+    "roundTrip": true,
+    "tags": [
+      "polymer"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "polymer/polymer-peg-n-45-head-ch-3-tail-oh-ch-2-ch-2-o",
+    "input": "polymer[PEG](n=45,head=CH_3,tail=OH){CH_2-CH_2-O}",
+    "parses": true,
+    "roundTrip": true,
+    "tags": [
+      "polymer"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "polymer/polymer-pvc-n-800-ch-2-ch-cl",
+    "input": "polymer[PVC](n=800){CH_2-CH(Cl)}",
+    "parses": true,
+    "roundTrip": true,
+    "tags": [
+      "polymer"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "polymer/polymer-ps-b-pmma-n-2-block-ps-n-100-ch-2-ch-c-6h-5-block-pm",
+    "input": "polymer[PS-b-PMMA](n=2){block[PS](n=100){CH_2-CH(C_6H_5)} . block[PMMA](n=200){CH_2-C(CH_3)(CO_2CH_3)}}",
+    "parses": true,
+    "roundTrip": true,
+    "tags": [
+      "polymer"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "polymer/polymer-n-unknown-ch-2-ch-2",
+    "input": "polymer(n=unknown){CH_2-CH_2}",
+    "parses": true,
+    "roundTrip": true,
+    "tags": [
+      "polymer"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "polymer/polymer-peg-tail-oh-n-45-ch-2-ch-2-o",
+    "input": "polymer[PEG](tail=OH,n=45){CH_2-CH_2-O}",
+    "parses": true,
+    "roundTrip": false,
+    "tags": [
+      "polymer"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "polymer/reject-unknown-param",
+    "input": "polymer[PE](n=1000,bad=1){CH_2-CH_2}",
+    "parses": false,
+    "errorIncludes": [
+      "polymer parameter"
+    ],
+    "tags": [
+      "polymer",
+      "reject"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "polymer/reject-unknown-block-param",
+    "input": "polymer[PE](n=1000){block[PS](x=1){CH_2-CH_2}}",
+    "parses": false,
+    "errorIncludes": [
+      "polymer block parameter"
+    ],
+    "tags": [
+      "polymer",
+      "reject"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "polymer/reject-unterminated",
+    "input": "polymer[PE](n=1000){",
+    "parses": false,
+    "errorIncludes": [
+      "ParseError"
+    ],
+    "tags": [
+      "polymer",
+      "reject"
+    ],
+    "since": "0.39.0"
+  }
+]

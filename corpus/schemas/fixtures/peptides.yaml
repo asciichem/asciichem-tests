@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://json-schema.org/draft/2020-12/schema
+# peptide fixture: canonical text round-trip and rejection expectations.
+---
+$id: https://github.com/asciichem/asciichem-tests/v1/fixtures/peptides
+title: AsciiChem peptide fixture
+type: object
+required: [id, input, parses]
+additionalProperties: false
+properties:
+  id:
+    type: string
+    pattern: "^[a-z0-9][a-z0-9/-]*$"
+  tags:
+    type: array
+    items: { type: string }
+  since:
+    type: string
+  input:
+    type: string
+  parses:
+    type: boolean
+  roundTrip:
+    type: boolean
+  errorIncludes:
+    type: array
+    items: { type: string }

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "peptide/peptide-glucagon-direction-n-c-n-h-c-oh-his-ser-gln-gly",
+    "input": "peptide[glucagon](direction=N->C,N=H,C=OH){His-Ser-Gln-Gly}",
+    "parses": true,
+    "roundTrip": true,
+    "tags": [
+      "peptide"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "peptide/peptide-d-ala-d-ala-direction-n-c-d-ala-d-ala",
+    "input": "peptide[d-Ala-d-Ala](direction=N->C){D-Ala-D-Ala}",
+    "parses": true,
+    "roundTrip": true,
+    "tags": [
+      "peptide"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "peptide/peptide-direction-c-n-ala-gly",
+    "input": "peptide(direction=C->N){Ala-Gly}",
+    "parses": true,
+    "roundTrip": true,
+    "tags": [
+      "peptide"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "peptide/peptide-direction-n-c-ac-ala-gly-ala-nh2",
+    "input": "peptide(direction=N->C){Ac-Ala-Gly-Ala-NH2}",
+    "parses": true,
+    "roundTrip": true,
+    "tags": [
+      "peptide"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "peptide/reject-direction",
+    "input": "peptide(direction=X->Y){Ala}",
+    "parses": false,
+    "errorIncludes": [
+      "peptide direction"
+    ],
+    "tags": [
+      "peptide",
+      "reject"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "peptide/reject-unknown-residue",
+    "input": "peptide(direction=N->C){Ala-Xyz}",
+    "parses": false,
+    "errorIncludes": [
+      "unknown peptide residue"
+    ],
+    "tags": [
+      "peptide",
+      "reject"
+    ],
+    "since": "0.39.0"
+  }
+]

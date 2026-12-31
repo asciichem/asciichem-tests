@@ -733,5 +733,101 @@
       "jats"
     ],
     "since": "0.38.0"
+  },
+  {
+    "id": "cli/convert-from-helm-peptide",
+    "invocation": [
+      "convert",
+      "-i",
+      "PEPTIDE1{H.S.Q}$$$$V2.0",
+      "--from",
+      "helm",
+      "-t",
+      "text"
+    ],
+    "exit": 0,
+    "stdout": "peptide(direction=N->C){His-Ser-Gln}\n",
+    "tags": [
+      "cli",
+      "convert",
+      "helm"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "cli/convert-to-helm-peptide",
+    "invocation": [
+      "convert",
+      "-i",
+      "peptide(direction=N->C){His-Ser-Gln}",
+      "-t",
+      "helm"
+    ],
+    "exit": 0,
+    "stdout": "PEPTIDE1{H.S.Q}$$$$V2.0\n",
+    "tags": [
+      "cli",
+      "convert",
+      "helm"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "cli/convert-from-helm-dna",
+    "invocation": [
+      "convert",
+      "-i",
+      "DNA1{d(A)P.d(G)P.d(C)P.d(T)P}$$$$V2.0",
+      "--from",
+      "helm",
+      "-t",
+      "text"
+    ],
+    "exit": 0,
+    "stdout": "nucleic(direction=5->3){A-G-C-T}\n",
+    "tags": [
+      "cli",
+      "convert",
+      "helm"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "cli/convert-to-helm-dna",
+    "invocation": [
+      "convert",
+      "-i",
+      "nucleic[DNA](direction=5->3){A-G-C-T}",
+      "-t",
+      "helm"
+    ],
+    "exit": 0,
+    "stdout": "DNA1{d(A)P.d(G)P.d(C)P.d(T)P}$$$$V2.0\n",
+    "tags": [
+      "cli",
+      "convert",
+      "helm"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "cli/convert-to-helm-polymer-rejects",
+    "invocation": [
+      "convert",
+      "-i",
+      "polymer[PE](n=1000){CH_2-CH_2}",
+      "-t",
+      "helm"
+    ],
+    "exit": 2,
+    "stderrIncludes": [
+      "HELM output supports a peptide or nucleic-acid node"
+    ],
+    "tags": [
+      "cli",
+      "convert",
+      "helm"
+    ],
+    "since": "0.39.0"
   }
 ]

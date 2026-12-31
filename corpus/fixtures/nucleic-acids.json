@@ -1,0 +1,81 @@
+[
+  {
+    "id": "nucleic/nucleic-dna-direction-5-3-a-g-c-t",
+    "input": "nucleic[DNA](direction=5->3){A-G-C-T}",
+    "parses": true,
+    "roundTrip": true,
+    "tags": [
+      "nucleic"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "nucleic/nucleic-rna-direction-5-3-n-oh-c-oh-a-u-g-c",
+    "input": "nucleic[RNA](direction=5->3,N=OH,C=OH){A-U-G-C}",
+    "parses": true,
+    "roundTrip": true,
+    "tags": [
+      "nucleic"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "nucleic/nucleic-sirna-direction-5-3-a-u-g-c-m6a-a",
+    "input": "nucleic[siRNA](direction=5->3){A-U-G-C(m6A)-A}",
+    "parses": true,
+    "roundTrip": true,
+    "tags": [
+      "nucleic"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "nucleic/nucleic-dna-direction-3-5-a-g-c-t",
+    "input": "nucleic[DNA](direction=3->5){A-G-C-T}",
+    "parses": true,
+    "roundTrip": true,
+    "tags": [
+      "nucleic"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "nucleic/reject-dna-u",
+    "input": "nucleic[DNA](direction=5->3){A-G-C-U}",
+    "parses": false,
+    "errorIncludes": [
+      "does not accept base U"
+    ],
+    "tags": [
+      "nucleic",
+      "reject"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "nucleic/reject-rna-t",
+    "input": "nucleic[RNA](direction=5->3){A-U-G-T}",
+    "parses": false,
+    "errorIncludes": [
+      "does not accept base T"
+    ],
+    "tags": [
+      "nucleic",
+      "reject"
+    ],
+    "since": "0.39.0"
+  },
+  {
+    "id": "nucleic/reject-invalid-base",
+    "input": "nucleic[DNA](direction=5->3){A-X-G}",
+    "parses": false,
+    "errorIncludes": [
+      "invalid nucleic acid base token"
+    ],
+    "tags": [
+      "nucleic",
+      "reject"
+    ],
+    "since": "0.39.0"
+  }
+]
