@@ -414,5 +414,261 @@
       "tree"
     ],
     "since": "0.11.0"
+  },
+  {
+    "id": "cli/balance-propane",
+    "invocation": [
+      "balance",
+      "-i",
+      "C_3H_8 + O_2 -> CO_2 + H_2O"
+    ],
+    "exit": 0,
+    "stdout": "C_3H_8 + 5O_2 -> 3CO_2 + 4H_2O\n",
+    "tags": [
+      "cli",
+      "balance",
+      "quantities"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "cli/balance-redox",
+    "invocation": [
+      "balance",
+      "-i",
+      "MnO_4^- + Fe^2+ + H^+ -> Mn^2+ + Fe^3+ + H_2O"
+    ],
+    "exit": 0,
+    "stdout": "MnO_4^- + 5Fe^2+ + 8H^+ -> Mn^2+ + 5Fe^3+ + 4H_2O\n",
+    "tags": [
+      "cli",
+      "balance",
+      "quantities"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "cli/balance-json",
+    "invocation": [
+      "balance",
+      "-i",
+      "H_2 + O_2 -> H_2O",
+      "--json"
+    ],
+    "exit": 0,
+    "stdoutJson": {
+      "balanced": "2H_2 + O_2 -> 2H_2O",
+      "reactants": [
+        {
+          "formula": "H_2",
+          "coefficient": 2
+        },
+        {
+          "formula": "O_2",
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "formula": "H_2O",
+          "coefficient": 2
+        }
+      ]
+    },
+    "tags": [
+      "cli",
+      "balance",
+      "quantities",
+      "json"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "cli/balance-impossible",
+    "invocation": [
+      "balance",
+      "-i",
+      "H_2 -> O_2"
+    ],
+    "exit": 1,
+    "stderrIncludes": [
+      "Quantities error: ",
+      "no combination"
+    ],
+    "tags": [
+      "cli",
+      "balance",
+      "quantities"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "cli/mass-water",
+    "invocation": [
+      "mass",
+      "-i",
+      "H_2O"
+    ],
+    "exit": 0,
+    "stdout": "H_2O: 18.015 g/mol (exact 18.0106)\n",
+    "tags": [
+      "cli",
+      "mass",
+      "quantities"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "cli/mass-isotope",
+    "invocation": [
+      "mass",
+      "-i",
+      "^14CH_4"
+    ],
+    "exit": 0,
+    "stdout": "^14CH_4: 16.043 g/mol (exact 18.0345)\n",
+    "tags": [
+      "cli",
+      "mass",
+      "quantities",
+      "isotope"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "cli/mass-json",
+    "invocation": [
+      "mass",
+      "-i",
+      "H_2O",
+      "--json"
+    ],
+    "exit": 0,
+    "stdoutJson": {
+      "formula": "H_2O",
+      "molar_mass": 18.015,
+      "exact_mass": 18.010565,
+      "composition": [
+        {
+          "element": "H",
+          "count": 2,
+          "mass_fraction": 0.111907
+        },
+        {
+          "element": "O",
+          "count": 1,
+          "mass_fraction": 0.888093
+        }
+      ]
+    },
+    "tags": [
+      "cli",
+      "mass",
+      "quantities",
+      "json"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "cli/mass-no-source",
+    "invocation": [
+      "mass"
+    ],
+    "exit": 1,
+    "stderrIncludes": [
+      "Quantities error: provide -i INPUT or -f FILE"
+    ],
+    "tags": [
+      "cli",
+      "mass",
+      "quantities"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "cli/oxidation-sulfuric",
+    "invocation": [
+      "oxidation",
+      "-i",
+      "H_2SO_4"
+    ],
+    "exit": 0,
+    "stdout": "H_2SO_4: H +1, O -2, S +6\n",
+    "tags": [
+      "cli",
+      "oxidation",
+      "quantities"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "cli/oxidation-json",
+    "invocation": [
+      "oxidation",
+      "-i",
+      "H_2SO_4",
+      "--json"
+    ],
+    "exit": 0,
+    "stdoutJson": {
+      "formula": "H_2SO_4",
+      "atoms": [
+        {
+          "index": 0,
+          "element": "H",
+          "oxidation_state": 1
+        },
+        {
+          "index": 1,
+          "element": "S",
+          "oxidation_state": 6
+        },
+        {
+          "index": 2,
+          "element": "O",
+          "oxidation_state": -2
+        }
+      ],
+      "by_element": [
+        {
+          "element": "H",
+          "oxidation_state": 1
+        },
+        {
+          "element": "O",
+          "oxidation_state": -2
+        },
+        {
+          "element": "S",
+          "oxidation_state": 6
+        }
+      ]
+    },
+    "tags": [
+      "cli",
+      "oxidation",
+      "quantities",
+      "json"
+    ],
+    "since": "0.36.0"
+  },
+  {
+    "id": "cli/oxidation-ambiguous",
+    "invocation": [
+      "oxidation",
+      "-i",
+      "SOCl_2"
+    ],
+    "exit": 1,
+    "stderrIncludes": [
+      "Quantities error: ",
+      "ambiguous assignment"
+    ],
+    "tags": [
+      "cli",
+      "oxidation",
+      "quantities"
+    ],
+    "since": "0.36.0"
   }
 ]
