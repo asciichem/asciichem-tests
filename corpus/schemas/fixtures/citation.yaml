@@ -111,6 +111,18 @@ properties:
     type: string
     description: The expected bibitem XML bytes, byte-equal (no
       trailing newline).
+  bibtex:
+    type: string
+    description: The expected BibTeX @misc entry bytes (asciichem-ruby#349),
+      byte-equal (no trailing newline).
+  csl:
+    type: string
+    description: The expected CSL-JSON item bytes (compact, fixed key
+      order), byte-equal (no trailing newline).
+  ris:
+    type: string
+    description: The expected RIS record bytes (TY DATA fields, ER
+      terminator, no trailing newline), byte-equal.
   ordering:
     type: array
     items:
