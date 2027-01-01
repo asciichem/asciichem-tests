@@ -1,0 +1,82 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag to publish (e.g. v0.38.0)"
+        required: true
+        type: string
+
+permissions: read-all
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write      # GitHub Release for the tag
+      id-token: write      # SLSA build-provenance attestation
+      attestations: write  # GitHub attestation store
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag || github.ref_name }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Resolve and verify the tag
+        id: release
+        run: |
+          if ! git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
+            echo "ERROR: tag ${TAG} does not exist in the repository" >&2
+            exit 1
+          fi
+          version="${TAG#v}"
+          if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "ERROR: tag ${TAG} is not v<major>.<minor>.<patch>" >&2
+            exit 1
+          fi
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "Releasing asciichem-tests ${version} from ${TAG}"
+      - name: Build the release tarball
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          mkdir -p dist
+          git archive --format=tar.gz --prefix="asciichem-tests-${VERSION}/" \
+            -o "dist/asciichem-tests-${VERSION}.tar.gz" HEAD
+          (cd dist && sha256sum "asciichem-tests-${VERSION}.tar.gz" > "asciichem-tests-${VERSION}.sha256")
+      - name: Attest the release tarball
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/asciichem-tests-${{ steps.release.outputs.version }}.tar.gz
+      - name: Export SLSA provenance (intoto.jsonl)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          tarball="dist/asciichem-tests-${VERSION}.tar.gz"
+          digest="sha256:$(sha256sum "$tarball" | cut -d' ' -f1)"
+          out="dist/asciichem-tests-${VERSION}.intoto.jsonl"
+          gh api "repos/${GITHUB_REPOSITORY}/attestations/${digest}" \
+            --jq '.attestations[].bundle.dsseEnvelope.payload' \
+            | head -n 1 | base64 -d > "$out"
+          jq -e '.predicateType and .subject' "$out" > /dev/null
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          gh release create "$TAG" \
+            "dist/asciichem-tests-${VERSION}.tar.gz" \
+            "dist/asciichem-tests-${VERSION}.sha256" \
+            "dist/asciichem-tests-${VERSION}.intoto.jsonl" \
+            --repo "$GITHUB_REPOSITORY" \
+            --verify-tag \
+            --generate-notes \
+            --title "asciichem-tests ${TAG}"
