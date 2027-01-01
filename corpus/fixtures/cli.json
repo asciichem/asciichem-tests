@@ -405,9 +405,9 @@
     "exit": 0,
     "stdoutIncludes": [
       "ascii_chem:cli",
-      "├─ cite (Resolve a substance and emit a dataset-type Relaton bibitem (XML))",
-      "├─ convert (Convert INPUT to FORMAT (mathml|text|html|latex|svg|structural-svg|model-json|cml|smiles|molfile))",
-      "└─ version (Print the asciichem version)"
+      "\u251c\u2500 cite (Resolve a substance and emit a dataset-type Relaton bibitem (XML))",
+      "\u251c\u2500 convert (Convert INPUT to FORMAT (mathml|text|html|latex|svg|structural-svg|model-json|cml|smiles|molfile))",
+      "\u2514\u2500 version (Print the asciichem version)"
     ],
     "tags": [
       "cli",
@@ -829,5 +829,147 @@
       "helm"
     ],
     "since": "0.39.0"
+  },
+  {
+    "id": "cli/convert-to-helm-peptide-modified",
+    "invocation": [
+      "convert",
+      "-i",
+      "peptide(direction=N->C){Ac-Ala-Gly-Ala-NH2}",
+      "-t",
+      "helm"
+    ],
+    "exit": 0,
+    "stdout": "PEPTIDE1{[Ac-Ala].G.[Ala-NH2]}$$$$V2.0\n",
+    "tags": [
+      "cli",
+      "convert",
+      "helm"
+    ],
+    "since": "0.40.0"
+  },
+  {
+    "id": "cli/convert-to-helm-peptide-caps-reversed",
+    "invocation": [
+      "convert",
+      "-i",
+      "peptide(direction=C->N,N=Ac,C=NH2){Ala-Gly}",
+      "-t",
+      "helm"
+    ],
+    "exit": 0,
+    "stdout": "PEPTIDE1{[N=Ac].G.A.[C=NH2]}$$$$V2.0\n",
+    "tags": [
+      "cli",
+      "convert",
+      "helm"
+    ],
+    "since": "0.40.0"
+  },
+  {
+    "id": "cli/convert-from-helm-peptide-modified",
+    "invocation": [
+      "convert",
+      "-i",
+      "PEPTIDE1{[N=Ac].[dA].[Ser-NH2].[C=OH]}$$$$V2.0",
+      "--from",
+      "helm",
+      "-t",
+      "text"
+    ],
+    "exit": 0,
+    "stdout": "peptide(direction=N->C,N=Ac,C=OH){D-Ala-Ser-NH2}\n",
+    "tags": [
+      "cli",
+      "convert",
+      "helm"
+    ],
+    "since": "0.40.0"
+  },
+  {
+    "id": "cli/convert-to-helm-nucleic-modified-caps-reversed",
+    "invocation": [
+      "convert",
+      "-i",
+      "nucleic[DNA](direction=3->5,N=OH,C=OH){A-G-C(m5C)}",
+      "-t",
+      "helm"
+    ],
+    "exit": 0,
+    "stdout": "DNA1{[N=OH].d(C(m5C))P.d(G)P.d(A)P.[C=OH]}$$$$V2.0\n",
+    "tags": [
+      "cli",
+      "convert",
+      "helm"
+    ],
+    "since": "0.40.0"
+  },
+  {
+    "id": "cli/convert-from-helm-nucleic-modified",
+    "invocation": [
+      "convert",
+      "-i",
+      "RNA1{R(A)P.R(U(m))P}$$$$V2.0",
+      "--from",
+      "helm",
+      "-t",
+      "text"
+    ],
+    "exit": 0,
+    "stdout": "nucleic(direction=5->3){A-U(m)}\n",
+    "tags": [
+      "cli",
+      "convert",
+      "helm"
+    ],
+    "since": "0.40.0"
+  },
+  {
+    "id": "cli/identity-sequence-peptide",
+    "invocation": [
+      "identity",
+      "-i",
+      "peptide(direction=N->C){Ala-Gly}"
+    ],
+    "exit": 0,
+    "stdout": "sequence-sha256: 52fd2646260d209599bc94ac74603595599a3ce08b3a925f7a3efc190a3ea7ed\nhelm: PEPTIDE1{A.G}$$$$V2.0\n",
+    "tags": [
+      "cli",
+      "identity",
+      "biologic"
+    ],
+    "since": "0.40.0"
+  },
+  {
+    "id": "cli/identity-sequence-nucleic",
+    "invocation": [
+      "identity",
+      "-i",
+      "nucleic[DNA](direction=5->3){A-G-C-T}"
+    ],
+    "exit": 0,
+    "stdout": "sequence-sha256: 8a92727d75b48ddb09eafc7a7e8e0834f7c175367c80a5cf9ac5a95d7ef43c08\nhelm: DNA1{d(A)P.d(G)P.d(C)P.d(T)P}$$$$V2.0\n",
+    "tags": [
+      "cli",
+      "identity",
+      "biologic"
+    ],
+    "since": "0.40.0"
+  },
+  {
+    "id": "cli/identity-sequence-polymer",
+    "invocation": [
+      "identity",
+      "-i",
+      "polymer[PE](n=10){CH_2-CH_2}"
+    ],
+    "exit": 0,
+    "stdout": "sequence-sha256: 61d136f2323796a6ce9e88803f48b2a42ad792f8e429feac91a7027300f885c6\n",
+    "tags": [
+      "cli",
+      "identity",
+      "biologic"
+    ],
+    "since": "0.40.0"
   }
 ]

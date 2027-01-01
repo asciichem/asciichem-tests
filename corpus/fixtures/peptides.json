@@ -64,5 +64,52 @@
       "reject"
     ],
     "since": "0.39.0"
+  },
+  {
+    "id": "peptide/one-letter-shorthand-h-s-q-g",
+    "input": "peptide(direction=N->C){H-S-Q-G}",
+    "parses": true,
+    "roundTrip": false,
+    "tags": [
+      "peptide",
+      "one-letter"
+    ],
+    "since": "0.40.0"
+  },
+  {
+    "id": "peptide/one-letter-shorthand-with-modifiers",
+    "input": "peptide(direction=N->C){D-Ala-Ac-G-S-NH2-A-U}",
+    "parses": true,
+    "roundTrip": false,
+    "tags": [
+      "peptide",
+      "one-letter"
+    ],
+    "since": "0.40.0"
+  },
+  {
+    "id": "peptide/one-letter-d-before-one-letter-is-asp",
+    "input": "peptide(direction=N->C){D-A-G}",
+    "parses": true,
+    "roundTrip": false,
+    "tags": [
+      "peptide",
+      "one-letter"
+    ],
+    "since": "0.40.0"
+  },
+  {
+    "id": "peptide/reject-unknown-one-letter",
+    "input": "peptide(direction=N->C){A-B-G}",
+    "parses": false,
+    "errorIncludes": [
+      "unknown peptide residue"
+    ],
+    "tags": [
+      "peptide",
+      "one-letter",
+      "reject"
+    ],
+    "since": "0.40.0"
   }
 ]
