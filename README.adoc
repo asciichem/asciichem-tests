@@ -166,6 +166,15 @@ either way. For local runs, `ASCIICHEM_RUBY`, `ASCIICHEM_NODE`,
 `ASCIICHEM_PYTHON`, `ASCIICHEM_RS_BIN`, and `ASCIICHEM_TS_MODULE`
 point the harness at the four runtimes.
 
+== Benchmark contract
+
+`benchmarks/` holds the shared workload contract (`workload.json` and
+its schema) and the common result schema (`result.schema.json`) every
+implementation's benchmark script emits. Each implementation vendors a
+byte-identical copy of `workload.json`; its benchmark workflow compares
+the copy against this repository at the pinned `BENCH_CONTRACT_REF`.
+See `benchmarks/README.adoc` for the consumption and result rules.
+
 == Release discipline
 
 Versions are tagged (`v0.6.0`, `v0.7.0`, `v0.8.0`, ...) at

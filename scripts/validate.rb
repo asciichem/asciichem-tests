@@ -106,8 +106,43 @@ if File.file?(manifest_schema_path)
   end
 end
 
+# Shared benchmark contract: the workload validates against its schema
+# and the result schema is valid JSON (the four implementations emit
+# results against it).
+benchmark_dir = File.join(ROOT, "benchmarks")
+workload_path = File.join(benchmark_dir, "workload.json")
+workload_schema_path = File.join(benchmark_dir, "workload.schema.json")
+result_schema_path = File.join(benchmark_dir, "result.schema.json")
+benchmark_inputs = 0
+if File.file?(workload_path) && File.file?(workload_schema_path)
+  workload = JSON.parse(File.read(workload_path))
+  workload_schema = JSONSchemer.schema(JSON.parse(File.read(workload_schema_path)))
+  workload_schema.validate(workload).each do |error|
+    failures << "benchmarks/workload.json: #{error['data_pointer']} #{error['type']}"
+  end
+  seen_ids = Set.new
+  (workload["inputs"] || []).each_with_index do |input, index|
+    id = input["id"].to_s
+    failures << "benchmarks/workload.json[#{index}]: duplicate id #{id}" if seen_ids.include?(id)
+    seen_ids << id unless id.empty?
+  end
+  benchmark_inputs = (workload["inputs"] || []).length
+else
+  failures << "benchmarks: missing workload.json or workload.schema.json"
+end
+if File.file?(result_schema_path)
+  begin
+    JSON.parse(File.read(result_schema_path))
+  rescue JSON::ParserError => e
+    failures << "benchmarks/result.schema.json: invalid JSON (#{e.message})"
+  end
+else
+  failures << "benchmarks: missing result.schema.json"
+end
+
 if failures.empty?
-  puts "OK: #{FIXTURES.length} fixture files, #{ids.length} unique cases, all schema-valid"
+  puts "OK: #{FIXTURES.length} fixture files, #{ids.length} unique cases, " \
+       "#{benchmark_inputs} benchmark inputs, all schema-valid"
 else
   failures.each { |f| warn f }
   exit 1

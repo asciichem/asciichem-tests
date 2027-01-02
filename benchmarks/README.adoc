@@ -1,0 +1,56 @@
+= AsciiChem benchmark contract
+
+This directory owns the shared benchmark contract for the four AsciiChem
+implementations:
+
+[cols="1,3"]
+|===
+|File |Contents
+
+|`workload.json` |The shared `shared-micro` workload (ten canonical inputs + their expected canonical Text output). Guarded by `workload.schema.json`.
+|`workload.schema.json` |JSON Schema for a workload file (`asciichem-benchmark-workload/v1`).
+|`result.schema.json` |JSON Schema for a benchmark result (`asciichem-benchmark/v1`) emitted by every implementation's benchmark script.
+|===
+
+== Workload consumption
+
+Each implementation vendors a byte-identical copy of `workload.json`:
+
+[cols="1,1"]
+|===
+|Repository |Local path
+
+|asciichem-ruby |`benchmarks/workload.json`
+|asciichem-py |`benchmarks/workload.json`
+|asciichem-ts |`bench/workload.json`
+|asciichem-rs |`benchmarks/workload.json`
+|===
+
+The benchmark workflow of each repository checks out this repository
+at the pinned `BENCH_CONTRACT_REF` and runs `cmp` against its vendored
+copy, so the four workloads cannot drift. `BENCH_WORKLOAD=<path>`
+overrides the local file for ad-hoc runs.
+
+Before timing, every implementation runs the correctness gate: each
+input must parse and its canonical Text output must equal
+`expectedText`. A failure stops the benchmark.
+
+== Result shape
+
+Every implementation's benchmark script writes the same
+`asciichem-benchmark/v1` JSON when `BENCH_JSON=<path>` is set (the
+benchmark workflows upload it as an artifact). The shared fields are:
+
+- `implementation`, `version`, `runtime`, `platform`, `cpu`,
+  `timestamp`, `commit`
+- `workload`: `{ "id", "schema" }`
+- `budgetSeconds`, `samples`
+- `suites`: one entry per suite (`parse`, `round-trip`), each with
+  per-input `samplesUs`, `meanUs`, `medianUs`, `minUs`, `maxUs`,
+  `stdevUs`, plus `perInputUs` (the arithmetic mean of the per-input
+  medians) and `inputsPerSecond`.
+
+Statistics are population statistics over `BENCH_SAMPLES` timed
+samples (default 5). `BENCH_SECONDS` (default 2) is the total timing
+budget per suite, split evenly across samples and inputs; the first
+pass over the workload is warm-up and correctness gate, never timed.
